@@ -19,14 +19,14 @@ Este plano organiza o **porte completo** das funcionalidades do Ponytail para de
 ## 2. Escopo
 
 **Inclui:**
-- Base declarativa: `AGENTS.md`, 7 skills (`skills/ponytail*/SKILL.md` + `skills/plugin.json`), 7 cópias sincronizadas de regras (`.cursor/rules/ponytail.mdc`, `.windsurf/rules/ponytail.md`, `.clinerules/ponytail.md`, `.agents/rules/ponytail.md`, `.qoder/rules/ponytail.md`, `.github/copilot-instructions.md`, `.kiro/steering/ponytail.md`), `commands/*.toml`, `.opencode/command/*.md` e `.openclaw/skills/*`.
+- Base declarativa: `AGENTS.md`, 7 skills (`skills/musteltail*/SKILL.md` + `skills/plugin.json`), 7 cópias sincronizadas de regras (`.cursor/rules/musteltail.mdc`, `.windsurf/rules/musteltail.md`, `.clinerules/musteltail.md`, `.agents/rules/musteltail.md`, `.qoder/rules/musteltail.md`, `.github/copilot-instructions.md`, `.kiro/steering/musteltail.md`), `commands/musteltail*.toml`, `.opencode/command/musteltail*.md` e `.openclaw/skills/musteltail*/SKILL.md`.
 - Núcleo compartilhado em Rust (`src/core/{config,instructions,runtime,sha256,time}.rs`).
 - Hooks de ciclo de vida, mapa e statusline como subcomandos Rust (`activate`, `mode-tracker`, `subagent`, `map`, `statusline`).
 - Scripts utilitários como subcomandos Rust (`check-rule-copies`, `check-versions`, `build-openclaw-skills`, `publish-openclaw-skills`, `cursor-hooks`, `uninstall`).
 - Manifests de todos os agentes/hosts e adaptadores finos *in-process* (`.opencode/plugins/`, `pi-extension/`, `__init__.py`).
 - Módulo Band & Board do Claude Code: `ledger`, `band-import` e `band-threads` em Rust + UI fina `hooks/band/register.tsx` e módulos auxiliares delegando persistência/importação ao CLI `musteltail`.
 - Documentação de instalação e portabilidade (`INSTALL.md`, `docs/agent-portability.md`, `docs/cursor-hooks.md`).
-- Suíte de testes de integração Rust em `tests/`, CI próprio em `.github/workflows/ci.yml` e atualização de `UPSTREAM.md` e `README.md`.
+- Suíte de testes de integração Rust em `tests/`, CI próprio em `.github/workflows/ci.yml`, workflow de release com binários pré-compilados em `.github/workflows/release.yml` (+ `SHA256SUMS`) e atualização de `UPSTREAM.md` e `README.md`.
 
 **Exclui explicitamente:**
 - `git merge`, `git rebase`, `git pull` ou `git checkout` automático a partir do `upstream`.
@@ -56,6 +56,9 @@ sem justificativa explícita e aprovação do usuário.
 | D6 | Dependências Rust | Mínimo possível, justificadas uma a uma e aprovadas antes de entrar no `Cargo.toml`; manter `upstream-review`, `sha256` (FIPS 180-4) e calendário civil em `std` puro | Reduzir superfície de *supply chain* e tempo de build |
 | D7 | Postura de segurança | Sem `shell: true` em spawns, regex linear O(n) no lugar de `vm.runInNewContext`, `core.hooksPath=/dev/null` ao inspecionar upstream, escrita atômica preservando permissões/ACLs | Eliminar ReDoS, injeção de shell e perda/corrupção de configuração |
 | D8 | Processo de trabalho | Commits pequenos e claros por tarefa; atualizar `UPSTREAM.md` ao concluir blocos portados; não adivinhar questões em aberto da Seção 8 | Manter histórico auditável e respeitar decisões pendentes do usuário |
+| D9 | Nomenclatura (`Q1`) | Migrar integralmente para **MustelTail** (`/musteltail`, `/musteltail-*`, `MUSTELTAIL_*`, `~/.config/musteltail/`, `.musteltail-active`, `musteltail-modes/`, `.musteltail-band`, skills/comandos/regras `musteltail*`) | Evita colisão caso o Ponytail original e o MustelTail coexistam na mesma máquina e reflete a identidade própria do projeto |
+| D10 | Dependências Rust (`Q2`) | Aprovadas `serde`, `serde_json` e `regex` para as Fases 2–6 (`upstream-review`, `sha256` FIPS 180-4 e `time` civil seguem em `std` puro) | Edição segura de JSON sem perda de campos, streaming de JSONL grande e regex linear O(n) sem ReDoS com superfície mínima |
+| D11 | Distribuição do binário (`Q3`) | Binários pré-compilados via GitHub Releases (`linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64`, `windows-x86_64`) com `SHA256SUMS`, mantendo `cargo install --path .` como opção local; `hooks/*.json` invocam `musteltail` | Permite instalar sem compilar Rust na máquina alvo, mantendo verificação de integridade por hash |
 
 ---
 
@@ -161,18 +164,19 @@ stdout JSON moldado para o host (Claude, Codex, Copilot, Cursor, Qoder, CodeBudd
 - `src/band/threads.rs` — `musteltail band-threads` (indexação de chats, side-chats, subagentes e Claude Desktop).
 
 **Declarativos, manifests e adaptadores finos:**
-- `AGENTS.md`, `skills/plugin.json`, `skills/ponytail*/SKILL.md` (7 skills).
-- `.cursor/rules/ponytail.mdc`, `.windsurf/rules/ponytail.md`, `.clinerules/ponytail.md`, `.agents/rules/ponytail.md`, `.qoder/rules/ponytail.md`, `.github/copilot-instructions.md`, `.kiro/steering/ponytail.md`.
-- `commands/*.toml` (7 arquivos), `.opencode/command/*.md` (7 arquivos), `.openclaw/skills/*/SKILL.md` (7 arquivos gerados).
+- `AGENTS.md`, `skills/plugin.json`, `skills/musteltail*/SKILL.md` (7 skills).
+- `.cursor/rules/musteltail.mdc`, `.windsurf/rules/musteltail.md`, `.clinerules/musteltail.md`, `.agents/rules/musteltail.md`, `.qoder/rules/musteltail.md`, `.github/copilot-instructions.md`, `.kiro/steering/musteltail.md`.
+- `commands/musteltail*.toml` (7 arquivos), `.opencode/command/musteltail*.md` (7 arquivos), `.openclaw/skills/musteltail*/SKILL.md` (7 arquivos gerados).
 - `hooks/{claude-codex-hooks,claude-band,copilot-hooks,cursor-hooks,qoder-hooks}.json`.
 - `.claude-plugin/{plugin,marketplace}.json`, `.codex-plugin/plugin.json`, `.devin-plugin/plugin.json`, `.github/plugin/{plugin,marketplace}.json`, `.grok-plugin/marketplace.json`, `.kimi-plugin/plugin.json`, `.qoder-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `plugin.json`, `plugin.yaml`, `opencode.json`, `package.json`.
-- `.opencode/plugins/{index.js,ponytail-frontmatter.cjs,ponytail.mjs}`, `pi-extension/{package.json,index.js}`, `__init__.py`.
+- `.opencode/plugins/{index.js,musteltail-frontmatter.cjs,musteltail.mjs}`, `pi-extension/{package.json,index.js}`, `__init__.py`.
 - `hooks/band/{register.tsx,board.ts,metrics.ts,rows.mjs,navigation.mjs,definition-search.mjs,logo.ts,types.d.ts}`.
 
 **Documentação, testes e CI:**
 - `INSTALL.md`, `docs/agent-portability.md`, `docs/cursor-hooks.md`.
 - `tests/` — suíte de integração Rust cobrindo equivalentes dos 27 arquivos de teste do upstream.
 - `.github/workflows/ci.yml` — CI Linux + Windows com Actions pinadas por SHA e `permissions: contents: read`.
+- `.github/workflows/release.yml` — build e publicação de binários pré-compilados com `SHA256SUMS` em tags `v*`.
 
 ### Mudanças em tipos existentes
 - `Cargo.toml` e `Cargo.lock` — adicionar apenas as crates aprovadas em Q2 (se aprovadas) e manter versão sincronizada com os manifests.
@@ -197,42 +201,42 @@ Campos por tarefa:
 
 ### Fase 1 — Base declarativa e validadores
 
-- [ ] **T1** — Portar `AGENTS.md`, as 7 skills (`skills/*/SKILL.md`) e `skills/plugin.json` respeitando a decisão Q1
-  - Depende de: Q1 resolvida
+- [ ] **T1** — Portar `AGENTS.md`, as 7 skills (`skills/musteltail*/SKILL.md`) e `skills/plugin.json` seguindo `D9`
+  - Depende de: —
   - Paralelizável com: T5
-  - Concluído quando: `AGENTS.md`, `skills/plugin.json` e as 7 pastas em `skills/` existem, revisados sem links promocionais/badges do upstream indevidos e com nomenclatura consistente com Q1
-  - Arquivos: `AGENTS.md`, `skills/plugin.json`, `skills/ponytail/SKILL.md`, `skills/ponytail-audit/SKILL.md`, `skills/ponytail-debt/SKILL.md`, `skills/ponytail-gain/SKILL.md`, `skills/ponytail-help/SKILL.md`, `skills/ponytail-review/SKILL.md`, `skills/ponytail-task-to-pr/SKILL.md`
+  - Concluído quando: `AGENTS.md`, `skills/plugin.json` e as 7 pastas em `skills/` existem, revisados sem links promocionais/badges do upstream indevidos e com nomenclatura integralmente migrada para `musteltail` (`D9`)
+  - Arquivos: `AGENTS.md`, `skills/plugin.json`, `skills/musteltail/SKILL.md`, `skills/musteltail-audit/SKILL.md`, `skills/musteltail-debt/SKILL.md`, `skills/musteltail-gain/SKILL.md`, `skills/musteltail-help/SKILL.md`, `skills/musteltail-review/SKILL.md`, `skills/musteltail-task-to-pr/SKILL.md`
 
 - [ ] **T2** — Portar as 7 cópias sincronizadas de regras para outros agentes
   - Depende de: T1
   - Paralelizável com: T3, T5
   - Concluído quando: todos os 7 arquivos existem e têm corpo idêntico ao corpo canônico de `AGENTS.md` (desconsiderando apenas frontmatter específico do host)
-  - Arquivos: `.cursor/rules/ponytail.mdc`, `.windsurf/rules/ponytail.md`, `.clinerules/ponytail.md`, `.agents/rules/ponytail.md`, `.qoder/rules/ponytail.md`, `.github/copilot-instructions.md`, `.kiro/steering/ponytail.md`
+  - Arquivos: `.cursor/rules/musteltail.mdc`, `.windsurf/rules/musteltail.md`, `.clinerules/musteltail.md`, `.agents/rules/musteltail.md`, `.qoder/rules/musteltail.md`, `.github/copilot-instructions.md`, `.kiro/steering/musteltail.md`
 
-- [ ] **T3** — Portar os comandos slash (`commands/*.toml` e `.opencode/command/*.md`)
+- [ ] **T3** — Portar os comandos slash (`commands/musteltail*.toml` e `.opencode/command/musteltail*.md`)
   - Depende de: T1
   - Paralelizável com: T2, T5
-  - Concluído quando: os 7 arquivos `.toml` e os 7 arquivos `.md` existem com sintaxe válida e nomenclatura coerente com Q1
-  - Arquivos: `commands/*.toml`, `.opencode/command/*.md`
+  - Concluído quando: os 7 arquivos `.toml` e os 7 arquivos `.md` existem com sintaxe válida e nomenclatura `musteltail` (`D9`)
+  - Arquivos: `commands/musteltail*.toml`, `.opencode/command/musteltail*.md`
 
-- [ ] **T4** — Implementar `musteltail check-rule-copies` e `musteltail build-openclaw-skills` (0 crates novas), gerar `.openclaw/skills/*` e registrar no `src/main.rs`
+- [ ] **T4** — Implementar `musteltail check-rule-copies` e `musteltail build-openclaw-skills` (0 crates novas), gerar `.openclaw/skills/musteltail*/` e registrar no `src/main.rs`
   - Depende de: T1, T2
   - Paralelizável com: T3, T5
-  - Concluído quando: `cargo run -- check-rule-copies` retorna código 0 (e falha com teste unitário ao detectar drift ou invariante ausente), `cargo run -- build-openclaw-skills` gera as 7 skills em `.openclaw/skills/` com `description` ≤ 160 chars em linha única, e `cargo test` passa
-  - Arquivos: `src/tools/mod.rs`, `src/tools/check_rule_copies.rs`, `src/tools/openclaw.rs`, `src/main.rs`, `.openclaw/skills/*/SKILL.md`
+  - Concluído quando: `cargo run -- check-rule-copies` retorna código 0 (e falha com teste unitário ao detectar drift ou invariante ausente), `cargo run -- build-openclaw-skills` gera as 7 skills em `.openclaw/skills/musteltail*/` com `description` ≤ 160 chars em linha única, e `cargo test` passa
+  - Arquivos: `src/tools/mod.rs`, `src/tools/check_rule_copies.rs`, `src/tools/openclaw.rs`, `src/main.rs`, `.openclaw/skills/musteltail*/SKILL.md`
 
 ### Fase 2 — Núcleo compartilhado em Rust (`src/core/`)
 
-- [ ] **T5** — Atualizar `Cargo.toml` com apenas as crates aprovadas em Q2 e implementar `src/core/sha256.rs` e `src/core/time.rs` em `std` puro
-  - Depende de: Q2 resolvida
+- [ ] **T5** — Adicionar `serde`, `serde_json` e `regex` ao `Cargo.toml` (`D10`) e implementar `src/core/sha256.rs` e `src/core/time.rs` em `std` puro
+  - Depende de: —
   - Paralelizável com: T1, T2, T3, T4
-  - Concluído quando: `src/core/sha256.rs` passa nos vetores de teste NIST (`""`, `"abc"`, mensagem longa), `src/core/time.rs` converte epoch ↔ ISO-8601 corretamente (incluindo anos bissextos), e `cargo test` e `cargo clippy --all-targets -- -D warnings` passam
+  - Concluído quando: `Cargo.toml` contém apenas `serde`, `serde_json` e `regex`, `src/core/sha256.rs` passa nos vetores de teste NIST (`""`, `"abc"`, mensagem longa), `src/core/time.rs` converte epoch ↔ ISO-8601 corretamente (incluindo anos bissextos), e `cargo test` e `cargo clippy --all-targets -- -D warnings` passam
   - Arquivos: `Cargo.toml`, `Cargo.lock`, `src/core/mod.rs`, `src/core/sha256.rs`, `src/core/time.rs`
 
-- [ ] **T6** — Implementar `src/core/config.rs` (resolução de modo/opções, leitura segura de flags e escrita atômica preservando permissões/ACLs)
+- [ ] **T6** — Implementar `src/core/config.rs` (resolução de modo/opções `MUSTELTAIL_*` e `~/.config/musteltail/`, leitura segura de flags e escrita atômica preservando permissões/ACLs)
   - Depende de: T5
   - Paralelizável com: T7
-  - Concluído quando: testes unitários cobrem precedência (`env` → XDG/`%APPDATA%` `config.json` → `full`), `quietStartup`, `hideStatus`, `is_shell_safe`, `is_deactivation_command`, rejeição de symlink/arquivo > 64 bytes na leitura de flag, preservação de modo/dono e rejeição de hardlinks/JSON inválido na escrita atômica
+  - Concluído quando: testes unitários cobrem precedência (`MUSTELTAIL_DEFAULT_MODE` → XDG/`%APPDATA%` `musteltail/config.json` → `full`), `quietStartup`, `hideStatus`, `is_shell_safe`, `is_deactivation_command`, rejeição de symlink/arquivo > 64 bytes na leitura de flag, preservação de modo/dono e rejeição de hardlinks/JSON inválido na escrita atômica
   - Arquivos: `src/core/config.rs`, `src/core/mod.rs`
 
 - [ ] **T7** — Implementar `src/core/instructions.rs` (filtro de `SKILL.md` por nível `lite`/`full`/`ultra` e fallback embutido)
@@ -258,16 +262,16 @@ Campos por tarefa:
 - [ ] **T10** — Implementar `musteltail activate` (`SessionStart`, `compact`, leitura de stdin UTF-8 com timeout fail-open 1 s, chamada interna ao `map` e setup/cópia da statusline)
   - Depende de: T6, T7, T8, T9
   - Paralelizável com: T11, T12
-  - Concluído quando: testes cobrem modo `off` silencioso, preservação de nível em `source: "compact"`, chunks UTF-8 divididos, timeout de stdin sem travar, ausência de `map` em modo `review`/`PONYTAIL_MAP=0` e detecção de `statusLine` ausente ou quebrada sem vazar metacaracteres
+  - Concluído quando: testes cobrem modo `off` silencioso, preservação de nível em `source: "compact"`, chunks UTF-8 divididos, timeout de stdin sem travar, ausência de `map` em modo `review`/`MUSTELTAIL_MAP=0` e detecção de `statusLine` ausente ou quebrada sem vazar metacaracteres
   - Arquivos: `src/hooks/activate.rs`
 
 - [ ] **T11** — Implementar `musteltail mode-tracker` (`UserPromptSubmit`, troca de nível, `default`, `band`, `band import`, desativação, Cursor e Qoder)
   - Depende de: T6, T7, T8
   - Paralelizável com: T9, T10, T12
-  - Concluído quando: testes cobrem todos os comandos de modo, comando vazio (liga no padrão ou reporta nível atual), frases de desativação exatas (sem falso positivo em frases comuns), `default` persistindo em `config.json`, comportamento de Cursor com regra ativa, saída única JSON no Qoder e timeout de stdin 1 s; `band import` dispara `musteltail band-import` detached
+  - Concluído quando: testes cobrem todos os comandos `/musteltail`, comando vazio (liga no padrão ou reporta nível atual), frases de desativação exatas (`stop musteltail` / `normal mode`, sem falso positivo em frases comuns), `default` persistindo em `config.json`, comportamento de Cursor com regra ativa, saída única JSON no Qoder e timeout de stdin 1 s; `band import` dispara `musteltail band-import` detached
   - Arquivos: `src/hooks/mode_tracker.rs`
 
-- [ ] **T12** — Implementar `musteltail subagent` (`SubagentStart`/`PreToolUse` com filtro `PONYTAIL_SUBAGENT_MATCHER` via regex linear O(n))
+- [ ] **T12** — Implementar `musteltail subagent` (`SubagentStart`/`PreToolUse` com filtro `MUSTELTAIL_SUBAGENT_MATCHER` via regex linear O(n))
   - Depende de: T7, T8
   - Paralelizável com: T9, T10, T11
   - Concluído quando: testes cobrem modo inativo (nada emitido), caminho rápido sem stdin quando matcher não está definido, match/no-match case-insensitive, fail-open em regex inválida ou JSON corrompido, e execução instantânea em padrão de backtracking catastrófico `(a+)+$`
@@ -276,7 +280,7 @@ Campos por tarefa:
 - [ ] **T13** — Implementar `musteltail statusline` (badge ANSI cross-platform) e conectar `activate`, `mode-tracker`, `subagent`, `map` e `statusline` no `src/hooks/mod.rs` e `src/main.rs`
   - Depende de: T6, T10, T11, T12
   - Paralelizável com: —
-  - Concluído quando: `statusline` exibe `[PONYTAIL]`/`[PONYTAIL:ULTRA]` (ou equivalente de Q1) com códigos ANSI esperados e sai vazio quando a flag não existe; `musteltail --help` lista todos os 5 subcomandos e `cargo test` passa
+  - Concluído quando: `statusline` exibe `[MUSTELTAIL]`/`[MUSTELTAIL:ULTRA]` com códigos ANSI esperados e sai vazio quando a flag não existe; `musteltail --help` lista todos os 5 subcomandos e `cargo test` passa
   - Arquivos: `src/hooks/statusline.rs`, `src/hooks/mod.rs`, `src/main.rs`
 
 ### Fase 4 — Utilitários de instalação e manutenção
@@ -301,8 +305,8 @@ Campos por tarefa:
 
 ### Fase 5 — Manifests e adaptadores de todos os hosts
 
-- [ ] **T17** — Portar `hooks/*.json` apontando para o binário `musteltail` e os manifests de todos os hosts (respeitando Q1 e Q3)
-  - Depende de: T1, T2, T3, T13, Q3 resolvida
+- [ ] **T17** — Portar `hooks/*.json` apontando para o binário `musteltail` e os manifests de todos os hosts (seguindo `D9` e `D11`)
+  - Depende de: T1, T2, T3, T13
   - Paralelizável com: —
   - Concluído quando: todos os 5 arquivos `hooks/*.json` e todos os manifests de host existem com JSON/YAML válido, sem invocar `node -e` nos hooks e com versão idêntica à de `Cargo.toml`
   - Arquivos: `hooks/claude-codex-hooks.json`, `hooks/claude-band.json`, `hooks/copilot-hooks.json`, `hooks/cursor-hooks.json`, `hooks/qoder-hooks.json`, `.claude-plugin/*.json`, `.codex-plugin/plugin.json`, `.devin-plugin/plugin.json`, `.github/plugin/*.json`, `.grok-plugin/marketplace.json`, `.kimi-plugin/plugin.json`, `.qoder-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `plugin.json`, `plugin.yaml`, `opencode.json`, `package.json`
@@ -317,7 +321,7 @@ Campos por tarefa:
   - Depende de: T13, T17
   - Paralelizável com: T18, T20
   - Concluído quando: `.opencode/plugins/`, `pi-extension/` e `__init__.py` existem, não duplicam a lógica de filtragem/configuração do Rust e têm checagem estática/testes básicos verdes
-  - Arquivos: `.opencode/plugins/index.js`, `.opencode/plugins/ponytail-frontmatter.cjs`, `.opencode/plugins/ponytail.mjs`, `pi-extension/package.json`, `pi-extension/index.js`, `__init__.py`
+  - Arquivos: `.opencode/plugins/index.js`, `.opencode/plugins/musteltail-frontmatter.cjs`, `.opencode/plugins/musteltail.mjs`, `pi-extension/package.json`, `pi-extension/index.js`, `__init__.py`
 
 - [ ] **T20** — Escrever documentação de instalação e portabilidade (`INSTALL.md`, `docs/agent-portability.md`, `docs/cursor-hooks.md`)
   - Depende de: T17
@@ -361,14 +365,20 @@ Campos por tarefa:
 
 - [ ] **T26** — Criar `.github/workflows/ci.yml` (Linux + Windows, Actions pinadas por SHA de 40 caracteres, `permissions: contents: read`)
   - Depende de: T18, T23
-  - Paralelizável com: T25
+  - Paralelizável com: T25, T28
   - Concluído quando: workflow YAML válido executa `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo run -- check-rule-copies` e `cargo run -- check-versions`, sem `pull_request_target` nem permissões `write`
   - Arquivos: `.github/workflows/ci.yml`
 
-- [ ] **T27** — Atualizar `UPSTREAM.md` e `README.md` refletindo o porte completo concluído e a rotina de manutenção contínua
-  - Depende de: T25, T26
+- [ ] **T28** — Criar `.github/workflows/release.yml` para compilar e publicar binários pré-compilados (Linux x86_64/aarch64, macOS x86_64/aarch64, Windows x86_64) com arquivo `SHA256SUMS` em tags `v*`
+  - Depende de: T26
+  - Paralelizável com: T25
+  - Concluído quando: workflow YAML válido com Actions pinadas em SHA de 40 chars, permissões mínimas (`contents: read` global e `contents: write` restrito ao job de publicação da release), validação prévia de `check-versions` contra a tag e geração de `SHA256SUMS` para todos os artefatos
+  - Arquivos: `.github/workflows/release.yml`
+
+- [ ] **T27** — Atualizar `UPSTREAM.md` e `README.md` refletindo o porte completo concluído, binários pré-compilados e a rotina de manutenção contínua
+  - Depende de: T25, T26, T28
   - Paralelizável com: —
-  - Concluído quando: `UPSTREAM.md` move todos os itens concluídos para `Portado` (registrando explicitamente o que permanece ignorado) e `README.md` documenta instalação via `cargo install --path .`, todos os subcomandos e o ciclo de revisão do upstream
+  - Concluído quando: `UPSTREAM.md` move todos os itens concluídos para `Portado` (registrando explicitamente o que permanece ignorado) e `README.md` documenta download/verificação dos binários pré-compilados via `SHA256SUMS`, instalação local via `cargo install --path .`, todos os subcomandos e o ciclo de revisão do upstream
   - Arquivos: `UPSTREAM.md`, `README.md`
 
 ---
@@ -385,12 +395,12 @@ Campos por tarefa:
 - **Grep de resíduos e segurança:**
   - `grep -rn "shell: true" src/` deve retornar zero.
   - `grep -rn "node -e" hooks/` deve retornar zero.
-  - `grep -rn "uses:" .github/workflows/` — todas as Actions não-locais devem estar pinadas em SHA de 40 caracteres hexadecimais.
+  - `grep -rn "uses:" .github/workflows/*.yml` — todas as Actions não-locais (em `ci.yml` e `release.yml`) devem estar pinadas em SHA de 40 caracteres hexadecimais.
 - **Smoke manual:**
   - `musteltail --help` lista todos os subcomandos.
   - `printf '{"source":"startup"}' | musteltail activate` emite as instruções esperadas (testar com `CLAUDE_CONFIG_DIR` e `XDG_CONFIG_HOME` em pasta temporária para não sujar a config real).
-  - `printf '{"prompt":"/ponytail ultra"}' | musteltail mode-tracker` atualiza a flag temporária e confirma a troca de nível.
-  - `musteltail statusline` (com `CLAUDE_CONFIG_DIR` apontando para a pasta temporária) exibe o badge ANSI correto.
+  - `printf '{"prompt":"/musteltail ultra"}' | musteltail mode-tracker` atualiza a flag temporária e confirma a troca de nível.
+  - `musteltail statusline` (com `CLAUDE_CONFIG_DIR` apontando para a pasta temporária) exibe `[MUSTELTAIL:ULTRA]` com ANSI correto.
 
 > O agente só marca o plano como `concluído` após **todas** as verificações
 > passarem. Se algo falhar, registrar na seção 9 e tentar correção antes de
@@ -405,9 +415,10 @@ Campos por tarefa:
 | Band/Board muda com frequência no upstream (`hooks/ponytail-band-import.js`, `threads.js`, `ledger.js`) | alta | médio | Isolar toda a lógica em `src/band/` com testes de fixture; revisar diffs via `upstream-review` e portar apenas o que interessar |
 | Wrapper PowerShell do Claude Code no Windows segurar stdin aberto sem EOF (`#443`/`#790`) | média | alto | Leitura de stdin em thread dedicada com timeout *fail-open* de 1 s (saindo imediatamente ao EOF) e testes em Linux + Windows no CI |
 | Perda de permissões/ACLs ou rompimento de hardlink ao atualizar `config.json` | baixa | alto | Escrita atômica em arquivo temporário no mesmo diretório, preservação explícita de modo/ownership/ACL e recusa em `nlink > 1` (espelhando `#1623`) |
-| `musteltail` ausente do `PATH` não-interativo usado por IDEs/hosts | média | médio | Documentar instalação em `~/.cargo/bin` e caminho no `PATH` no `INSTALL.md`; definir fallback/estratégia na decisão Q3 |
-| Crescimento de dependências transitivas ao adicionar crates | baixa | médio | Restringir `Cargo.toml` apenas às crates aprovadas em Q2 e revisar `Cargo.lock` em todo commit que alterar dependências |
-| Conflito se o Ponytail original e o MustelTail forem instalados simultaneamente | média | alto | Resolver explicitamente na questão Q1 antes de iniciar T1 (nomes próprios vs compatibilidade vs ambos) |
+| `musteltail` ausente do `PATH` não-interativo usado por IDEs/hosts | média | médio | Documentar instalação em `~/.cargo/bin` e caminho no `PATH` no `INSTALL.md` junto ao download de releases (`D11`) |
+| Crescimento de dependências transitivas ao adicionar crates | baixa | médio | Restringir `Cargo.toml` apenas a `serde`, `serde_json` e `regex` (`D10`) e revisar `Cargo.lock` em todo commit que alterar dependências |
+| Conflito se o Ponytail original e o MustelTail forem instalados simultaneamente | baixa | baixo | Mitigado por `D9`: namespace próprio (`musteltail`, `/musteltail`, `MUSTELTAIL_*`, `~/.config/musteltail/`) |
+| Integridade/adulteração de binários pré-compilados | baixa | alto | Build limpo via GitHub Actions com Actions pinadas em SHA de 40 chars + arquivo `SHA256SUMS` verificado na instalação (`D11`) |
 
 ---
 
@@ -416,9 +427,9 @@ Campos por tarefa:
 Itens **não decididos**. O agente **não adivinha**: ou resolve com info do
 codebase, ou pergunta ao usuário, ou deixa explícito no entregável.
 
-- [ ] **Q1** *(bloqueia T1)* — **Nomenclatura de comandos, variáveis e config:** manter compatibilidade total com o Ponytail (`/ponytail`, `PONYTAIL_*`, `~/.config/ponytail/`), migrar tudo para MustelTail (`/musteltail`, `MUSTELTAIL_*`, `~/.config/musteltail/`), ou suportar ambos (ex.: ler `MUSTELTAIL_*` com fallback para `PONYTAIL_*`)?
-- [ ] **Q2** *(bloqueia T5)* — **Dependências Rust para as Fases 2–6:** aprova adicionar `serde` + `serde_json` (JSON seguro sem perda de campos e streaming JSONL) e `regex` (matching linear sem ReDoS), ou prefere manter 0 crates até onde for viável?
-- [ ] **Q3** *(bloqueia T17)* — **Distribuição/invocação do binário nos manifests:** os `hooks/*.json` devem invocar `musteltail` esperando-o no `PATH` (instalado via `cargo install --path .`), ou você também quer gerar binários pré-compilados em releases do GitHub com checksums SHA-256?
+- [x] **Q1** *(resolvida → `D9`)* — Migrar integralmente para namespace **MustelTail** (`/musteltail`, `MUSTELTAIL_*`, `~/.config/musteltail/`).
+- [x] **Q2** *(resolvida → `D10`)* — Aprovadas `serde`, `serde_json` e `regex` para as Fases 2–6.
+- [x] **Q3** *(resolvida → `D11`)* — Distribuir binários pré-compilados em GitHub Releases com `SHA256SUMS` (além de `cargo install --path .`).
 - [ ] **Q4** *(bloqueia T24)* — **Webhook opcional do Band:** manter o suporte opt-in (desligado por padrão, exigindo HTTPS ou localhost, nomes de tarefa desligados por padrão) ou remover completamente essa funcionalidade do seu fork?
 
 ---
@@ -429,3 +440,4 @@ Append-only. O agente registra cada avanço relevante (início, conclusão,
 bloqueio, paralelização, falhas). Mantém o "Atualizado em" sincronizado.
 
 - `[2026-12-25 17:40]` Plano criado em status `rascunho` com base no commit upstream `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (`v5.4.0` + 4 commits). Aguardando respostas a Q1–Q4 antes de executar via `/mustel-apply`.
+- `[2026-12-25 17:48]` `Q1` (`D9`: migração integral para `musteltail`), `Q2` (`D10`: `serde` + `serde_json` + `regex`) e `Q3` (`D11`: binários pré-compilados em releases + `T28`) resolvidas pelo usuário. Apenas `Q4` (webhook do Band) segue em aberto.
