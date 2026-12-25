@@ -2,7 +2,7 @@
 
 Versão própria e independente em **Rust** do [Ponytail](https://github.com/DietrichGebert/ponytail), reunindo hooks, mapa de codebase, statusline, utilitários e auditoria manual do upstream em um único binário CLI (`musteltail`).
 
-> **Projeto de hobby:** este repositório é mantido por **Filiphe Vilar Figueiredo** para atender às suas próprias necessidades de fluxo de trabalho (reescrita em Rust com poucas dependências, controle manual de *supply chain* e customizações pessoais). Não há compromisso de paridade contínua com o projeto original nem de suporte formal.
+> **Projeto de hobby:** este repositório é mantido por **[@liphvf](https://github.com/liphvf)** para atender às suas próprias necessidades de fluxo de trabalho (reescrita em Rust com poucas dependências, controle manual de *supply chain* e customizações pessoais). Não há compromisso de paridade contínua com o projeto original nem de suporte formal.
 
 ## Créditos ao projeto original
 
