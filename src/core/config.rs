@@ -15,6 +15,7 @@ pub const MAX_MODE_BYTES: u64 = 64;
 
 #[derive(Debug)]
 pub enum WriteConfigError {
+    #[cfg_attr(not(unix), allow(dead_code))]
     HardLink(String),
     InvalidJson(String),
     Io(String),
@@ -372,10 +373,20 @@ fn stage_existing_config(
         .join("WindowsPowerShell")
         .join("v1.0")
         .join("powershell.exe");
+    fn strip_verbatim(path: &Path) -> String {
+        let s = path.to_string_lossy();
+        if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+            format!(r"\\{rest}")
+        } else if let Some(rest) = s.strip_prefix(r"\\?\") {
+            rest.to_string()
+        } else {
+            s.into_owned()
+        }
+    }
     let status = Command::new(ps)
         .args(["-NoProfile", "-NonInteractive", "-Command", &script])
-        .env("MUSTELTAIL_CONFIG_SOURCE", source)
-        .env("MUSTELTAIL_CONFIG_STAGE", staged)
+        .env("MUSTELTAIL_CONFIG_SOURCE", strip_verbatim(source))
+        .env("MUSTELTAIL_CONFIG_STAGE", strip_verbatim(staged))
         .status()
         .map_err(|e| WriteConfigError::Io(format!("falha ao executar PowerShell: {e}")))?;
     if !status.success() {

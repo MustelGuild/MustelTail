@@ -238,11 +238,11 @@ fn chunked_utf8_stdin_is_decoded_without_corruption() {
 fn opencode_and_hermes_thin_adapters_delegate_to_cli() {
     let tmp = TempDir::new("adapters");
     let bin_dir = Path::new(BIN).parent().unwrap();
-    let path_env = format!(
-        "{}:{}",
-        bin_dir.display(),
-        env::var("PATH").unwrap_or_default()
-    );
+    let existing_path = env::var_os("PATH").unwrap_or_default();
+    let path_env = env::join_paths(
+        std::iter::once(bin_dir.to_path_buf()).chain(env::split_paths(&existing_path)),
+    )
+    .unwrap();
 
     let node_script = r#"
 import plugin from './.opencode/plugins/musteltail.mjs';
@@ -294,7 +294,8 @@ rw = mod.rewrite_gateway_command(types.SimpleNamespace(text='/musteltail-review 
 assert rw and rw['action'] == 'rewrite'
 print('hermes-ok')
 "#;
-    let py_out = Command::new("python3")
+    let python = if cfg!(windows) { "python" } else { "python3" };
+    let py_out = Command::new(python)
         .args(["-B", "-c", py_script])
         .env("PATH", &path_env)
         .env("HOME", tmp.0.join("home"))
