@@ -96,3 +96,39 @@ fn repository_layout_and_manifests_are_valid_and_clean() {
         .count();
     assert_eq!(oc_cmd_count, 7);
 }
+
+#[cfg(unix)]
+#[test]
+fn install_script_syntax_help_and_version_validation() {
+    let root = repo_root();
+    let script = root.join("install.sh");
+
+    let syntax = Command::new("bash")
+        .args(["-n"])
+        .arg(&script)
+        .output()
+        .unwrap();
+    assert!(
+        syntax.status.success(),
+        "bash -n install.sh failed: {}",
+        String::from_utf8_lossy(&syntax.stderr)
+    );
+
+    let help = Command::new(&script).arg("--help").output().unwrap();
+    assert!(help.status.success());
+    let help_text = String::from_utf8_lossy(&help.stdout);
+    assert!(help_text.contains("--from-source"));
+    assert!(help_text.contains("--from-release"));
+
+    let bad_ver = Command::new(&script)
+        .args(["--version", "../evil"])
+        .output()
+        .unwrap();
+    assert!(!bad_ver.status.success());
+
+    let conflict = Command::new(&script)
+        .args(["--from-source", "--from-release"])
+        .output()
+        .unwrap();
+    assert!(!conflict.status.success());
+}

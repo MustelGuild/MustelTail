@@ -46,6 +46,13 @@ Apenas 2 crates diretas (aprovadas e justificadas):
 
 ## Instalação e uso
 
+### Script instalador (Linux/macOS)
+
+```bash
+./install.sh                  # build local no repo ou release + SHA256SUMS fora dele
+./install.sh --from-release   # força download da release em ~/.local/bin
+```
+
 ### Binários pré-compilados (GitHub Releases)
 
 Baixe o binário da sua plataforma (`linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64` ou `windows-x86_64`) e `SHA256SUMS` na página de Releases, e valide antes de usar:

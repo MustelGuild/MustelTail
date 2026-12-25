@@ -4,6 +4,20 @@ O **MustelTail** é um projeto de hobby baseado em [DietrichGebert/ponytail](htt
 
 ## 1. Instalar o binário `musteltail`
 
+### Opção recomendada — Script instalador (Linux/macOS)
+
+```bash
+# Dentro do clone: compila localmente com --locked e instala em ~/.local/bin
+# Fora do clone: baixa a release mais recente e valida SHA256SUMS
+./install.sh
+
+# Forçar download da GitHub Release (opcionalmente fixando versão e pasta)
+./install.sh --from-release
+./install.sh --version v0.1.0 --dir ~/.local/bin
+```
+
+O script instala apenas o binário; a configuração por agente segue na seção 2.
+
 ### Opção A — Binário pré-compilado (GitHub Releases)
 
 Baixe o arquivo da sua plataforma em **Releases** (`linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64` ou `windows-x86_64`) junto com `SHA256SUMS` e verifique a integridade antes de instalar:
