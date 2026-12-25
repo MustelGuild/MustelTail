@@ -218,25 +218,25 @@ Campos por tarefa:
 
 ### Fase 2 — Núcleo compartilhado em Rust (`src/core/`)
 
-- [ ] **T5** — Adicionar `serde`, `serde_json` e `regex` ao `Cargo.toml` (`D10`) e implementar `src/core/sha256.rs` em `std` puro
+- [x] **T5** — Adicionar `serde`, `serde_json` e `regex` ao `Cargo.toml` (`D10`) e implementar `src/core/sha256.rs` em `std` puro
   - Depende de: —
   - Paralelizável com: T1, T2, T3, T4
   - Concluído quando: `Cargo.toml` contém apenas `serde`, `serde_json` e `regex`, `src/core/sha256.rs` passa nos vetores de teste NIST (`""`, `"abc"`, mensagem longa), e `cargo test` e `cargo clippy --all-targets -- -D warnings` passam
   - Arquivos: `Cargo.toml`, `Cargo.lock`, `src/core/mod.rs`, `src/core/sha256.rs`
 
-- [ ] **T6** — Implementar `src/core/config.rs` (resolução de modo `MUSTELTAIL_*` e `~/.config/musteltail/`, leitura segura de flags e escrita atômica preservando campos desconhecidos/permissões/ACLs)
+- [x] **T6** — Implementar `src/core/config.rs` (resolução de modo `MUSTELTAIL_*` e `~/.config/musteltail/`, leitura segura de flags e escrita atômica preservando campos desconhecidos/permissões/ACLs)
   - Depende de: T5
   - Paralelizável com: T7
   - Concluído quando: testes unitários cobrem precedência (`MUSTELTAIL_DEFAULT_MODE` → XDG/`%APPDATA%` `musteltail/config.json` → `full`), `is_shell_safe`, `is_deactivation_command`, rejeição de symlink/arquivo > 64 bytes na leitura de flag, preservação de campos desconhecidos/modo/dono e rejeição de hardlinks/JSON inválido na escrita atômica
   - Arquivos: `src/core/config.rs`, `src/core/mod.rs`
 
-- [ ] **T7** — Implementar `src/core/instructions.rs` (filtro de `SKILL.md` por nível `lite`/`full`/`ultra` e fallback embutido)
+- [x] **T7** — Implementar `src/core/instructions.rs` (filtro de `SKILL.md` por nível `lite`/`full`/`ultra` e fallback embutido)
   - Depende de: T1, T5
   - Paralelizável com: T6
   - Concluído quando: testes unitários confirmam que apenas linhas de tabela/exemplos com rótulo de modo são filtradas (regras normais começando com palavra de modo permanecem intactas), modo `review` emite aviso independente e fallback funciona se `SKILL.md` não existir
   - Arquivos: `src/core/instructions.rs`, `src/core/mod.rs`
 
-- [ ] **T8** — Implementar `src/core/runtime.rs` focado nos 3 hosts com hooks (**Claude Code**, **Codex** e **GitHub Copilot / VS Code Copilot**), estado por projeto/global e saída JSON por host
+- [x] **T8** — Implementar `src/core/runtime.rs` focado nos 3 hosts com hooks (**Claude Code**, **Codex** e **GitHub Copilot / VS Code Copilot**), estado por projeto/global e saída JSON por host
   - Depende de: T5, T6
   - Paralelizável com: —
   - Concluído quando: testes cobrem detecção e formato JSON exato para Claude Code, Codex e GitHub Copilot / VS Code Copilot, além da chave por projeto via `sha256(normalized_project_dir)` e da flag compartilhada
@@ -244,31 +244,31 @@ Campos por tarefa:
 
 ### Fase 3 — Hooks de ciclo de vida, mapa e statusline
 
-- [ ] **T9** — Implementar `musteltail map` (`git ls-files` + fallback walk + extração multi-linguagem com budget `MUSTELTAIL_MAP_CHARS`)
+- [x] **T9** — Implementar `musteltail map` (`git ls-files` + fallback walk + extração multi-linguagem com budget `MUSTELTAIL_MAP_CHARS`)
   - Depende de: T5
   - Paralelizável com: T11, T12
   - Concluído quando: testes em repo temporário validam priorização de pastas compartilhadas (`util`/`lib`/`service`/`core`/etc.), ignorar testes/gerados/`target`/`node_modules`, respeito ao budget de caracteres e fallback quando não é repo Git
   - Arquivos: `src/hooks/mod.rs`, `src/hooks/map.rs`
 
-- [ ] **T10** — Implementar `musteltail activate` (`SessionStart`, preservação em `compact`, leitura de stdin UTF-8 com timeout fail-open 1 s, inclusão interna do `map` e setup/cópia da statusline no Claude Code)
+- [x] **T10** — Implementar `musteltail activate` (`SessionStart`, preservação em `compact`, leitura de stdin UTF-8 com timeout fail-open 1 s, inclusão interna do `map` e setup/cópia da statusline no Claude Code)
   - Depende de: T6, T7, T8, T9
   - Paralelizável com: T11, T12
   - Concluído quando: testes cobrem modo `off` silencioso, preservação de nível em `source: "compact"`, chunks UTF-8 divididos, timeout de stdin sem travar, ausência de `map` em modo `review`/`MUSTELTAIL_MAP=0` e detecção de `statusLine` ausente ou quebrada sem vazar metacaracteres
   - Arquivos: `src/hooks/activate.rs`
 
-- [ ] **T11** — Implementar `musteltail mode-tracker` (`UserPromptSubmit`, `/musteltail [lite|full|ultra|off|default]`, comando vazio, frases de desativação exatas e saída para Claude Code, Codex e Copilot)
+- [x] **T11** — Implementar `musteltail mode-tracker` (`UserPromptSubmit`, `/musteltail [lite|full|ultra|off|default]`, comando vazio, frases de desativação exatas e saída para Claude Code, Codex e Copilot)
   - Depende de: T6, T7, T8
   - Paralelizável com: T9, T10, T12
   - Concluído quando: testes cobrem todos os comandos `/musteltail`, comando vazio (liga no padrão ou reporta nível atual), frases de desativação exatas (`stop musteltail` / `normal mode`, sem falso positivo em frases comuns), `default` persistindo em `config.json`, comportamento específico de Codex e Copilot e timeout de stdin 1 s
   - Arquivos: `src/hooks/mode_tracker.rs`
 
-- [ ] **T12** — Implementar `musteltail subagent` (`SubagentStart` com filtro `MUSTELTAIL_SUBAGENT_MATCHER` via regex linear O(n))
+- [x] **T12** — Implementar `musteltail subagent` (`SubagentStart` com filtro `MUSTELTAIL_SUBAGENT_MATCHER` via regex linear O(n))
   - Depende de: T7, T8
   - Paralelizável com: T9, T10, T11
   - Concluído quando: testes cobrem modo inativo (nada emitido), caminho rápido sem stdin quando matcher não está definido, match/no-match case-insensitive, fail-open em regex inválida ou JSON corrompido, e execução instantânea em padrão de backtracking catastrófico `(a+)+$`
   - Arquivos: `src/hooks/subagent.rs`
 
-- [ ] **T13** — Implementar `musteltail statusline` (badge ANSI cross-platform) e conectar `activate`, `mode-tracker`, `subagent`, `map` e `statusline` no `src/hooks/mod.rs` e `src/main.rs`
+- [x] **T13** — Implementar `musteltail statusline` (badge ANSI cross-platform) e conectar `activate`, `mode-tracker`, `subagent`, `map` e `statusline` no `src/hooks/mod.rs` e `src/main.rs`
   - Depende de: T6, T10, T11, T12
   - Paralelizável com: —
   - Concluído quando: `statusline` exibe `[MUSTELTAIL]`/`[MUSTELTAIL:ULTRA]` com códigos ANSI esperados e sai vazio quando a flag não existe; `musteltail --help` lista todos os 5 subcomandos e `cargo test` passa
@@ -392,3 +392,4 @@ bloqueio, paralelização, falhas). Mantém o "Atualizado em" sincronizado.
 - `[2026-12-25 17:58]` `D13` atualizada: Hermes Agent (`plugin.yaml` + adaptador fino `__init__.py` em Python stdlib) incluído no escopo inicial (agora 7 ecossistemas, mantendo 5 fases e 21 tarefas `T1`–`T21`).
 - `[2026-12-25 18:00]` Execução iniciada (`/goal implemente agora`).
 - `[2026-12-25 18:03]` T1–T4 concluídas (Fase 1) — `AGENTS.md`, 7 skills, `skills/plugin.json`, 2 cópias de regras, 14 comandos slash e `musteltail check-rule-copies` implementados (0 crates novas). `check-rule-copies`, `cargo test` (14/14) e `clippy` verdes.
+- `[2026-12-25 18:07]` T5–T13 concluídas (Fases 2 e 3) — `serde`, `serde_json` e `regex` adicionadas (`D10`, 15 pacotes no lockfile); `src/core/{sha256,config,instructions,runtime}.rs` e `src/hooks/{map,activate,mode_tracker,subagent,statusline}.rs` implementados e ligados ao `src/main.rs`. `cargo test` (33/33) verde; único aviso do clippy é `opencode_dir`, consumido por `T14`.

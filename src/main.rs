@@ -1,3 +1,5 @@
+mod core;
+mod hooks;
 mod tools;
 mod upstream_review;
 
@@ -14,6 +16,11 @@ Uso:
 
 Subcomandos disponíveis:
   upstream-review     Faz fetch (opcional) do upstream e lista commits novos com análise de risco
+  activate            Hook SessionStart (ativa modo, injeta regras e mapa do repo)
+  mode-tracker        Hook UserPromptSubmit (interpreta /musteltail e desativação)
+  subagent            Hook SubagentStart (injeta regras em subagentes com filtro regex)
+  map                 Gera mapa compacto dos exports/símbolos do projeto
+  statusline          Imprime badge ANSI do modo ativo
   check-rule-copies   Valida cópias sincronizadas de regras e invariantes em SKILL.md / AGENTS.md
   help                Mostra esta ajuda
 
@@ -22,6 +29,21 @@ Opções globais:
   -V, --version       Mostra a versão",
         env!("CARGO_PKG_VERSION")
     );
+}
+
+fn dispatch(name: &str, args: &[String]) -> Result<(), String> {
+    match name {
+        "upstream-review" => upstream_review::run(args),
+        "activate" => hooks::activate::run(args),
+        "mode-tracker" => hooks::mode_tracker::run(args),
+        "subagent" => hooks::subagent::run(args),
+        "map" => hooks::map::run(args),
+        "statusline" => hooks::statusline::run(args),
+        "check-rule-copies" => tools::check_rule_copies::run(args),
+        other => Err(format!(
+            "subcomando desconhecido '{other}'. Use 'musteltail --help' para listar opções."
+        )),
+    }
 }
 
 fn main() -> ExitCode {
@@ -36,24 +58,12 @@ fn main() -> ExitCode {
             println!("musteltail {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
         }
-        Some("upstream-review") => match upstream_review::run(&args[1..]) {
+        Some(cmd) => match dispatch(cmd, &args[1..]) {
             Ok(()) => ExitCode::SUCCESS,
             Err(err) => {
-                eprintln!("musteltail upstream-review: erro: {err}");
+                eprintln!("musteltail {cmd}: erro: {err}");
                 ExitCode::FAILURE
             }
         },
-        Some("check-rule-copies") => match tools::check_rule_copies::run(&args[1..]) {
-            Ok(()) => ExitCode::SUCCESS,
-            Err(err) => {
-                eprintln!("musteltail check-rule-copies: erro:\n{err}");
-                ExitCode::FAILURE
-            }
-        },
-        Some(other) => {
-            eprintln!("musteltail: subcomando desconhecido '{other}'.");
-            eprintln!("Use 'musteltail --help' para ver os subcomandos disponíveis.");
-            ExitCode::FAILURE
-        }
     }
 }
