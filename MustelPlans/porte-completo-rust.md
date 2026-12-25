@@ -1,6 +1,6 @@
 # Plano — Porte do Ponytail em Rust (`musteltail`)
 
-> **Status:** em-andamento
+> **Status:** concluído
 > **Criado em:** 2026-12-25
 > **Atualizado em:** 2026-12-25
 > **Complexidade:** alta
@@ -302,25 +302,25 @@ Campos por tarefa:
 
 ### Fase 5 — Testes de regressão, CI, releases e fechamento
 
-- [ ] **T18** — Portar e ampliar testes de integração Rust em `tests/` cobrindo UTF-8 em chunks, escrita atômica, manifests dos 7 ecossistemas (incluindo `plugin.yaml` e smoke/checagem do adaptador Hermes), cópias de regras, comandos, `uninstall`, `map`, `subagent`, `activate` e `mode-tracker`
+- [x] **T18** — Portar e ampliar testes de integração Rust em `tests/` cobrindo UTF-8 em chunks, escrita atômica, manifests dos 7 ecossistemas (incluindo `plugin.yaml` e smoke/checagem do adaptador Hermes), cópias de regras, comandos, `uninstall`, `map`, `subagent`, `activate` e `mode-tracker`
   - Depende de: T14, T16, T17
   - Paralelizável com: T19, T20
   - Concluído quando: `cargo test` executa todos os testes unitários e de integração sem falhas
   - Arquivos: `tests/*.rs`
 
-- [ ] **T19** — Criar `.github/workflows/ci.yml` (Linux + Windows, Actions pinadas por SHA de 40 caracteres, `permissions: contents: read`)
+- [x] **T19** — Criar `.github/workflows/ci.yml` (Linux + Windows, Actions pinadas por SHA de 40 caracteres, `permissions: contents: read`)
   - Depende de: T16
   - Paralelizável com: T18
   - Concluído quando: workflow YAML válido executa `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo run -- check-rule-copies` e `cargo run -- check-versions`, sem `pull_request_target` nem permissões `write`
   - Arquivos: `.github/workflows/ci.yml`
 
-- [ ] **T20** — Criar `.github/workflows/release.yml` para compilar e publicar binários pré-compilados (`linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64`, `windows-x86_64`) com arquivo `SHA256SUMS` em tags `v*`
+- [x] **T20** — Criar `.github/workflows/release.yml` para compilar e publicar binários pré-compilados (`linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64`, `windows-x86_64`) com arquivo `SHA256SUMS` em tags `v*`
   - Depende de: T19
   - Paralelizável com: T18
   - Concluído quando: workflow YAML válido com Actions pinadas em SHA de 40 chars, permissões mínimas (`contents: read` global e `contents: write` restrito ao job de publicação da release), validação prévia de `check-versions` contra a tag e geração de `SHA256SUMS` para todos os artefatos
   - Arquivos: `.github/workflows/release.yml`
 
-- [ ] **T21** — Atualizar `UPSTREAM.md` e `README.md` refletindo o porte concluído para os 7 ecossistemas, binários pré-compilados e a rotina de manutenção contínua
+- [x] **T21** — Atualizar `UPSTREAM.md` e `README.md` refletindo o porte concluído para os 7 ecossistemas, binários pré-compilados e a rotina de manutenção contínua
   - Depende de: T18, T19, T20
   - Paralelizável com: —
   - Concluído quando: `UPSTREAM.md` move todos os itens concluídos para `Portado` (registrando explicitamente o que permanece ignorado/adiado) e `README.md` documenta download/verificação dos binários pré-compilados via `SHA256SUMS`, instalação local via `cargo install --path .`, todos os subcomandos e o ciclo de revisão do upstream
@@ -394,3 +394,5 @@ bloqueio, paralelização, falhas). Mantém o "Atualizado em" sincronizado.
 - `[2026-12-25 18:03]` T1–T4 concluídas (Fase 1) — `AGENTS.md`, 7 skills, `skills/plugin.json`, 2 cópias de regras, 14 comandos slash e `musteltail check-rule-copies` implementados (0 crates novas). `check-rule-copies`, `cargo test` (14/14) e `clippy` verdes.
 - `[2026-12-25 18:07]` T5–T13 concluídas (Fases 2 e 3) — `serde`, `serde_json` e `regex` adicionadas (`D10`, 15 pacotes no lockfile); `src/core/{sha256,config,instructions,runtime}.rs` e `src/hooks/{map,activate,mode_tracker,subagent,statusline}.rs` implementados e ligados ao `src/main.rs`. `cargo test` (33/33) verde; único aviso do clippy é `opencode_dir`, consumido por `T14`.
 - `[2026-12-25 18:10]` T14–T17 concluídas (Fase 4) — `uninstall`, `check-versions`, `hooks/*.json`, manifests dos 7 ecossistemas, adaptadores finos OpenCode (`.opencode/plugins/`) e Hermes (`__init__.py`), `INSTALL.md` e `docs/agent-portability.md`. Corrigido look-ahead em regex de `uninstall.rs`. `check-versions` (7/7 em `0.1.0`), `check-rule-copies`, `cargo test` (37/37), `clippy`, `node --check` e `py_compile` verdes.
+- `[2026-12-25 18:14]` T18–T21 concluídas (Fase 5) — `tests/cli_hooks.rs`, `tests/repo_integrity.rs`, `.github/workflows/ci.yml`, `.github/workflows/release.yml` (Actions pinadas em SHAs reais de 40 caracteres + `SHA256SUMS`), `UPSTREAM.md` e `README.md`.
+- `[2026-12-25 18:14]` Plano concluído — todas as verificações da Seção 6 passaram (`cargo build --release` 3,4 MB, `cargo test` 45/45, `cargo clippy --all-targets -- -D warnings` 0 avisos, `check-rule-copies` ok, `check-versions` ok, `upstream-review --no-fetch` ok, greps de segurança zerados, `node --check`, `py_compile` e smoke tests isolados ok).

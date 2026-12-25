@@ -18,19 +18,20 @@
 
 ## Histórico de revisões
 
-- `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (2026-12-25): exploração inicial completa do repositório original em pasta isolada (`/tmp/ponytail-upstream-inspect`, hooks do Git desabilitados). Estrutura, scripts, hooks, plugins, regras, manifests, workflows de CI e dependências mapeados. Nenhuma dependência externa de runtime no `package.json`. Nada foi instalado ou executado.
+- `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (2026-12-25): exploração inicial completa do repositório original em pasta isolada (`/tmp/ponytail-upstream-inspect`, hooks do Git desabilitados) e porte em Rust concluído para os 7 ecossistemas iniciais no CLI único `musteltail`.
 
 ## Portado
 
 - `LICENSE`: texto MIT original preservado com `Copyright (c) 2026 DietrichGebert` ao lado de `Copyright (c) 2026 Filiphe Vilar Figueiredo`.
-
-## Planejado (CLI único `musteltail` — 7 ecossistemas iniciais)
-
-- Prompts, regras e skills: `skills/musteltail*/SKILL.md`, `AGENTS.md`, cópias sincronizadas de regras (`.agents/rules/musteltail.md` e `.github/copilot-instructions.md`), `commands/musteltail*.toml` e `.opencode/command/musteltail*.md`.
-- Subcomandos do CLI Rust substituindo hooks: `activate`, `mode-tracker`, `subagent`, `map`, `statusline` e núcleo compartilhado de configuração, instruções e runtime para Claude Code, Codex e GitHub Copilot / VS Code Copilot.
-- Subcomandos do CLI Rust substituindo scripts utilitários: `uninstall`, `check-rule-copies` e `check-versions`.
-- Manifests dos 7 ecossistemas alvo (Claude Code, Codex, OpenCode, `.agents`, GitHub Copilot/CLI, Antigravity/Gemini e Hermes Agent, incluindo `plugin.yaml`) e adaptadores finos *in-process* do OpenCode (`.opencode/plugins/`) e do Hermes Agent (`__init__.py`, Python stdlib), delegando lógica ao CLI Rust onde aplicável.
-- Testes automatizados cobrindo o CLI e os fluxos portados.
+- Base declarativa (namespace migrado para `musteltail`): `AGENTS.md`, `skills/plugin.json`, 7 skills em `skills/musteltail*/SKILL.md`, 2 cópias sincronizadas de regras (`.agents/rules/musteltail.md` e `.github/copilot-instructions.md`), 7 comandos em `commands/musteltail*.toml` e 7 comandos em `.opencode/command/musteltail*.md`.
+- Núcleo compartilhado em Rust (`src/core/`): `sha256.rs` (FIPS 180-4 em `std`), `config.rs` (precedência `MUSTELTAIL_*` / XDG / `%APPDATA%`, flags seguras e escrita atômica), `instructions.rs` (filtro por nível + fallback) e `runtime.rs` (detecção e formato JSON para Claude Code, Codex e GitHub Copilot, leitura UTF-8 com timeout fail-open).
+- Subcomandos Rust de hooks/mapa/statusline (`src/hooks/`): `activate`, `mode-tracker`, `subagent` (regex linear O(n)), `map` e `statusline` (badge ANSI cross-platform).
+- Subcomandos Rust utilitários (`src/tools/`): `check-rule-copies`, `check-versions` e `uninstall`.
+- Subcomando Rust de auditoria do upstream (`src/upstream_review/`): `upstream-review` (0 crates externas no módulo, espelho *bare* SHA-1 automático).
+- Manifests dos 7 ecossistemas alvo: `hooks/{claude-codex-hooks,copilot-hooks}.json` (sem `hooks/hooks.json` na raiz), `.claude-plugin/{plugin,marketplace}.json`, `.codex-plugin/plugin.json`, `.github/plugin/{plugin,marketplace}.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `plugin.json`, `plugin.yaml`, `opencode.json` e `package.json`.
+- Adaptadores finos *in-process* delegando lógica ao CLI `musteltail`: `.opencode/plugins/` (OpenCode, JS sem `shell: true`) e `__init__.py` (Hermes Agent, Python stdlib sem `shell=True`).
+- Documentação: `README.md`, `INSTALL.md` e `docs/agent-portability.md`.
+- Testes e CI/CD: `tests/cli_hooks.rs`, `tests/repo_integrity.rs`, `.github/workflows/ci.yml` e `.github/workflows/release.yml` (Actions pinadas por SHA de 40 caracteres e `SHA256SUMS`).
 
 ## Ignorado / Não portado
 
