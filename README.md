@@ -38,8 +38,8 @@ Consulte [`INSTALL.md`](INSTALL.md) e [`docs/agent-portability.md`](docs/agent-p
 
 ## Dependências Rust
 
-Apenas 3 crates diretas (aprovadas e justificadas):
-- `serde` e `serde_json`: leitura/escrita segura de JSON sem perda de campos (`config.json`, `settings.json`, payloads stdin/stdout dos hooks).
+Apenas 2 crates diretas (aprovadas e justificadas):
+- `serde_json`: leitura/escrita segura de JSON sem perda de campos (`config.json`, `settings.json`, payloads stdin/stdout dos hooks).
 - `regex`: matching linear O(n) imune a ReDoS (`subagent`, `map` e `uninstall`).
 
 `upstream-review` e `sha256` (FIPS 180-4) usam apenas `std`.
