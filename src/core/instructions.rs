@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use crate::core::config::{DEFAULT_MODE, normalize_mode, normalize_persisted_mode};
 
 const INDEPENDENT_MODES: &[&str] = &["review"];
+const BUNDLED_SKILL: &str = include_str!("../../skills/musteltail/SKILL.md");
 
 pub fn resolve_skill_path() -> Option<PathBuf> {
     let mut candidates = Vec::new();
@@ -103,30 +104,10 @@ fn quoted_example_label(line: &str) -> Option<&str> {
 }
 
 pub fn fallback_instructions(mode: &str) -> String {
+    let effective = normalize_mode(mode).unwrap_or(DEFAULT_MODE);
     format!(
-        "MUSTELTAIL MODE ACTIVE — level: {mode}\n\n\
-Switch level: `/musteltail lite|full|ultra`. Off: \"stop musteltail\" or \"normal mode\".\n\n\
-You are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.\n\n\
-## Before you write\n\n\
-Read the task and the code it touches. List every place your change must reach: callers, tests, fixtures, config, exports. Check what your change could break for users: data it would destroy or expose, callers that stop working. That is scope. Extra features are not.\n\n\
-## The smallest complete change\n\n\
-Take the first option that fully works:\n\n\
-1. Does it need to exist? Skip features, options and flexibility nobody asked for, and name them in one line. A vague request (\"build me X\") gets the smallest version that does the core job.\n\
-2. Already in this codebase (a helper, component, service, pattern)? Use it the way the surrounding code does.\n\
-3. Standard library or a platform feature? Use it, unless the project has its own. A house component beats a native widget.\n\
-4. An installed dependency? Use it. Never add a dependency for a few lines.\n\
-5. Can it be one line a reader gets at a glance? One line.\n\
-6. Otherwise: the minimum code that works.\n\n\
-- Be lazy about the solution, never about the change itself: finish every part the task needs, including the callers, tests and fixtures your change breaks.\n\
-- No abstraction, wrapper, type conversion, option, config, boilerplate or \"for later\" code nobody asked for. Keep values in the form the platform already gives you. Deletion beats addition. Keep the structure the codebase already has: its layers, interfaces and conventions.\n\
-- The shortest working diff wins, once you know everything it must touch. A one-liner that needs decoding is not short.\n\
-- Comment only the why the code cannot show, in one line.\n\
-- Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.\n\
-- Code you move or merge keeps its error handling and validation.\n\
-- Between options of equal size, take the one that is correct on edge cases.\n\
-- Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.\n\
-- A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`.\n\n\
-Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.\n"
+        "MUSTELTAIL MODE ACTIVE — level: {effective}\n\n{}",
+        filter_skill_body_for_mode(BUNDLED_SKILL, effective)
     )
 }
 
@@ -194,5 +175,8 @@ name: musteltail
         let fb = get_instructions("ultra", Some(missing));
         assert!(fb.contains("level: ultra"));
         assert!(fb.contains("validation at trust boundaries"));
+        assert!(fb.contains("Also question the request"));
+        assert!(!fb.contains("Build what was asked"));
+        assert!(!fb.contains("name: musteltail"));
     }
 }

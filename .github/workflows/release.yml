@@ -31,23 +31,18 @@ jobs:
           - target: x86_64-unknown-linux-gnu
             os: ubuntu-latest
             artifact: musteltail-linux-x86_64
-            ext: ""
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-24.04-arm
             artifact: musteltail-linux-aarch64
-            ext: ""
           - target: x86_64-apple-darwin
             os: macos-latest
             artifact: musteltail-macos-x86_64
-            ext: ""
           - target: aarch64-apple-darwin
             os: macos-latest
             artifact: musteltail-macos-aarch64
-            ext: ""
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             artifact: musteltail-windows-x86_64
-            ext: ".exe"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
