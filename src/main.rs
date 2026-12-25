@@ -22,6 +22,8 @@ Subcomandos disponíveis:
   map                 Gera mapa compacto dos exports/símbolos do projeto
   statusline          Imprime badge ANSI do modo ativo
   check-rule-copies   Valida cópias sincronizadas de regras e invariantes em SKILL.md / AGENTS.md
+  check-versions      Valida consistência de semver entre Cargo.toml, plugin.yaml e manifests JSON
+  uninstall           Remove flags, config e statusLine próprios do MustelTail
   help                Mostra esta ajuda
 
 Opções globais:
@@ -40,6 +42,8 @@ fn dispatch(name: &str, args: &[String]) -> Result<(), String> {
         "map" => hooks::map::run(args),
         "statusline" => hooks::statusline::run(args),
         "check-rule-copies" => tools::check_rule_copies::run(args),
+        "check-versions" => tools::check_versions::run(args),
+        "uninstall" => tools::uninstall::run(args),
         other => Err(format!(
             "subcomando desconhecido '{other}'. Use 'musteltail --help' para listar opções."
         )),
