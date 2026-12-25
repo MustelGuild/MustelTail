@@ -1,0 +1,12 @@
+{
+  "name": "musteltail",
+  "version": "0.1.0",
+  "description": "Lazy senior dev mode in Rust (based on Ponytail). The smallest complete change that works.",
+  "author": {
+    "name": "Filiphe Vilar Figueiredo",
+    "url": "https://github.com/MustelGuild/MustelTail"
+  },
+  "hooks": [
+    "./hooks/claude-codex-hooks.json"
+  ]
+}

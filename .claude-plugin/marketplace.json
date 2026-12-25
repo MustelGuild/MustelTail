@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "musteltail",
+  "description": "Rust port of Ponytail with manual upstream supply-chain review.",
+  "owner": {
+    "name": "Filiphe Vilar Figueiredo",
+    "url": "https://github.com/MustelGuild/MustelTail"
+  },
+  "plugins": [
+    {
+      "name": "musteltail",
+      "description": "Lazy senior dev mode in Rust: YAGNI, stdlib first, smallest complete change.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

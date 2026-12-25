@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "musteltail activate",
+            "timeout": 15,
+            "statusMessage": "Loading musteltail mode..."
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "musteltail subagent",
+            "timeout": 15,
+            "statusMessage": "Loading musteltail mode..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "musteltail mode-tracker",
+            "timeout": 15,
+            "statusMessage": "Tracking musteltail mode..."
+          }
+        ]
+      }
+    ]
+  }
+}

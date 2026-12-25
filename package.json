@@ -1,0 +1,21 @@
+{
+  "name": "@mustelguild/musteltail",
+  "version": "0.1.0",
+  "description": "Rust port of Ponytail with manual upstream supply-chain review.",
+  "keywords": ["opencode-plugin", "opencode", "musteltail", "skills"],
+  "license": "MIT",
+  "author": {
+    "name": "Filiphe Vilar Figueiredo",
+    "url": "https://github.com/MustelGuild/MustelTail"
+  },
+  "homepage": "https://github.com/MustelGuild/MustelTail",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MustelGuild/MustelTail.git"
+  },
+  "main": "./.opencode/plugins/musteltail.mjs",
+  "exports": {
+    ".": "./.opencode/plugins/musteltail.mjs",
+    "./plugin": "./.opencode/plugins/musteltail.mjs"
+  }
+}

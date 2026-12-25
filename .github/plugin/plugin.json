@@ -1,0 +1,16 @@
+{
+  "name": "musteltail",
+  "description": "Lazy senior dev mode in Rust (based on Ponytail). YAGNI, stdlib first, smallest complete change.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Filiphe Vilar Figueiredo",
+    "url": "https://github.com/MustelGuild/MustelTail"
+  },
+  "homepage": "https://github.com/MustelGuild/MustelTail",
+  "repository": "https://github.com/MustelGuild/MustelTail",
+  "license": "MIT",
+  "keywords": ["yagni", "minimalism", "code-review", "rust"],
+  "commands": "commands/",
+  "skills": "skills/",
+  "hooks": "hooks/copilot-hooks.json"
+}

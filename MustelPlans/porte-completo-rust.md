@@ -276,25 +276,25 @@ Campos por tarefa:
 
 ### Fase 4 — Utilitários, manifests e adaptadores dos 7 ecossistemas
 
-- [ ] **T14** — Implementar `musteltail uninstall` (remoção segura das flags de Claude Code e OpenCode, `config.json`, cópias/estado e apenas do segmento próprio de `statusLine` em `~/.claude/settings.json` preservando outros comandos) e registrar em `src/tools/mod.rs` e `src/main.rs`
+- [x] **T14** — Implementar `musteltail uninstall` (remoção segura das flags de Claude Code e OpenCode, `config.json`, cópias/estado e apenas do segmento próprio de `statusLine` em `~/.claude/settings.json` preservando outros comandos) e registrar em `src/tools/mod.rs` e `src/main.rs`
   - Depende de: T6
   - Paralelizável com: T15
   - Concluído quando: testes validam remoção segura de flags/config/statusline e apenas do segmento próprio em `settings.json` (preservando statuslines de outros plugins e avisando em JSON malformado); `cargo test` passa
   - Arquivos: `src/tools/uninstall.rs`, `src/tools/mod.rs`, `src/main.rs`
 
-- [ ] **T15** — Portar `hooks/claude-codex-hooks.json` e `hooks/copilot-hooks.json` invocando `musteltail`, e os manifests dos 7 ecossistemas (`D9`, `D11`, `D12`, `D13`)
+- [x] **T15** — Portar `hooks/claude-codex-hooks.json` e `hooks/copilot-hooks.json` invocando `musteltail`, e os manifests dos 7 ecossistemas (`D9`, `D11`, `D12`, `D13`)
   - Depende de: T1, T2, T3, T13
   - Paralelizável com: T14
   - Concluído quando: os 2 arquivos `hooks/*.json` (sem `hooks/hooks.json` na raiz para não interferir no Gemini CLI) e todos os manifests (incluindo `plugin.yaml` do Hermes Agent com `name: musteltail`, `provides_hooks`, `provides_commands` e `provides_skills`) existem com JSON/YAML válido, sem invocar `node -e` nos hooks e com versão idêntica à de `Cargo.toml`
   - Arquivos: `hooks/claude-codex-hooks.json`, `hooks/copilot-hooks.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `.github/plugin/plugin.json`, `.github/plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `plugin.json`, `plugin.yaml`, `opencode.json`, `package.json`
 
-- [ ] **T16** — Implementar `musteltail check-versions` validando consistência de semver entre `Cargo.toml`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.github/plugin/plugin.json`, `gemini-extension.json`, `package.json`, `plugin.yaml` (campo `version: X.Y.Z`) e tag de release (`GITHUB_REF_TYPE=tag`), conectando em `src/tools/mod.rs` e `src/main.rs`
+- [x] **T16** — Implementar `musteltail check-versions` validando consistência de semver entre `Cargo.toml`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.github/plugin/plugin.json`, `gemini-extension.json`, `package.json`, `plugin.yaml` (campo `version: X.Y.Z`) e tag de release (`GITHUB_REF_TYPE=tag`), conectando em `src/tools/mod.rs` e `src/main.rs`
   - Depende de: T15
   - Paralelizável com: T17
   - Concluído quando: `cargo run -- check-versions` retorna código 0 no estado atual e testes unitários confirmam falha em divergência de versão, semver não-fixada ou tag divergente
   - Arquivos: `src/tools/check_versions.rs`, `src/tools/mod.rs`, `src/main.rs`
 
-- [ ] **T17** — Portar os adaptadores finos *in-process* do OpenCode (`.opencode/plugins/`) e do Hermes Agent (`__init__.py`, Python stdlib) delegando lógica de configuração/instruções ao CLI `musteltail` sem `shell=True` (com fallback seguro), e escrever `INSTALL.md` e `docs/agent-portability.md` cobrindo os 7 ecossistemas alvo
+- [x] **T17** — Portar os adaptadores finos *in-process* do OpenCode (`.opencode/plugins/`) e do Hermes Agent (`__init__.py`, Python stdlib) delegando lógica de configuração/instruções ao CLI `musteltail` sem `shell=True` (com fallback seguro), e escrever `INSTALL.md` e `docs/agent-portability.md` cobrindo os 7 ecossistemas alvo
   - Depende de: T13, T15
   - Paralelizável com: T16
   - Concluído quando: `.opencode/plugins/{index.js,musteltail-frontmatter.cjs,musteltail.mjs}` e `__init__.py` existem sem duplicar a lógica Rust, têm checagem sintática verde, e `INSTALL.md` + `docs/agent-portability.md` documentam Claude Code, Codex, OpenCode, `.agents`, GitHub Copilot, Antigravity/Gemini e Hermes Agent usando `musteltail`
@@ -393,3 +393,4 @@ bloqueio, paralelização, falhas). Mantém o "Atualizado em" sincronizado.
 - `[2026-12-25 18:00]` Execução iniciada (`/goal implemente agora`).
 - `[2026-12-25 18:03]` T1–T4 concluídas (Fase 1) — `AGENTS.md`, 7 skills, `skills/plugin.json`, 2 cópias de regras, 14 comandos slash e `musteltail check-rule-copies` implementados (0 crates novas). `check-rule-copies`, `cargo test` (14/14) e `clippy` verdes.
 - `[2026-12-25 18:07]` T5–T13 concluídas (Fases 2 e 3) — `serde`, `serde_json` e `regex` adicionadas (`D10`, 15 pacotes no lockfile); `src/core/{sha256,config,instructions,runtime}.rs` e `src/hooks/{map,activate,mode_tracker,subagent,statusline}.rs` implementados e ligados ao `src/main.rs`. `cargo test` (33/33) verde; único aviso do clippy é `opencode_dir`, consumido por `T14`.
+- `[2026-12-25 18:10]` T14–T17 concluídas (Fase 4) — `uninstall`, `check-versions`, `hooks/*.json`, manifests dos 7 ecossistemas, adaptadores finos OpenCode (`.opencode/plugins/`) e Hermes (`__init__.py`), `INSTALL.md` e `docs/agent-portability.md`. Corrigido look-ahead em regex de `uninstall.rs`. `check-versions` (7/7 em `0.1.0`), `check-rule-copies`, `cargo test` (37/37), `clippy`, `node --check` e `py_compile` verdes.

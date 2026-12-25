@@ -1,0 +1,23 @@
+name: musteltail
+version: 0.1.0
+description: Lazy senior dev mode for Hermes Agent (Rust CLI backend, based on Ponytail).
+author: Filiphe Vilar Figueiredo
+provides_hooks:
+  - pre_llm_call
+  - pre_gateway_dispatch
+provides_commands:
+  - musteltail
+  - musteltail-review
+  - musteltail-audit
+  - musteltail-debt
+  - musteltail-gain
+  - musteltail-help
+  - musteltail-task-to-pr
+provides_skills:
+  - musteltail
+  - musteltail-review
+  - musteltail-audit
+  - musteltail-debt
+  - musteltail-gain
+  - musteltail-help
+  - musteltail-task-to-pr

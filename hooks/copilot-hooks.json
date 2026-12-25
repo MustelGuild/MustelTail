@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "musteltail activate || exit 0",
+        "powershell": "if (Get-Command musteltail -ErrorAction SilentlyContinue) { musteltail activate }",
+        "timeoutSec": 15
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "musteltail mode-tracker || exit 0",
+        "powershell": "if (Get-Command musteltail -ErrorAction SilentlyContinue) { musteltail mode-tracker }",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}
