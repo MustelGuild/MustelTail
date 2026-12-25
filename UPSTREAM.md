@@ -29,12 +29,12 @@
 - Prompts, regras e skills: `skills/*/SKILL.md`, `AGENTS.md`, cópias sincronizadas de regras (`.cursor/rules/`, `.windsurf/rules/`, `.clinerules/`, `.qoder/rules/`, `.kiro/steering/`, `.github/copilot-instructions.md`, `.agents/rules/`), `commands/*.toml` e `.opencode/command/*.md`.
 - Subcomandos do CLI Rust substituindo hooks: `activate`, `mode-tracker`, `subagent`, `map`, `statusline` e núcleo compartilhado de configuração, instruções e runtime por host.
 - Subcomandos do CLI Rust substituindo scripts utilitários: `cursor-hooks`, `uninstall`, `check-rule-copies`, `check-versions`, `build-openclaw-skills` e `publish-openclaw-skills`.
-- Subcomandos do CLI Rust substituindo importador/ledger/threads do Band: `band-import`, `ledger` e `threads`.
-- Manifests de todos os agentes/hosts e adaptadores finos *in-process* (`hooks/band/register.tsx`, `.opencode/plugins/`, `pi-extension/`, `__init__.py`), delegando ao CLI Rust onde aplicável.
+- Manifests de todos os agentes/hosts e adaptadores finos *in-process* (`.opencode/plugins/`, `pi-extension/`, `__init__.py`), delegando ao CLI Rust onde aplicável.
 - Testes automatizados cobrindo o CLI e os fluxos portados.
 
 ## Ignorado / Não portado
 
+- Módulo Band & Board do Claude Code (`hooks/band/*`, `hooks/claude-band.json`, `hooks/ponytail-band-import.js`, `ledger`, `threads` e webhook de métricas): exclusivo do Claude Code 2.1.290+, ~60% do código e parte mais volátil do upstream, sem impacto na qualidade do código gerado.
 - `.github/workflows/publish.yml`: workflow de publicação voltado ao pacote npm `@dietrichgebert/ponytail`.
 - Banners, patrocinadores e badges promocionais específicos do repositório original.
 - Execução direta de scripts Node/Python do upstream sem revisão e reescrita prévia.

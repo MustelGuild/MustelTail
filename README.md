@@ -24,7 +24,7 @@ O texto integral da licença MIT e o aviso de copyright original são preservado
 
 ### Planejado
 
-- Porte completo em Rust (no mesmo CLI `musteltail`) das regras/skills, hooks de ciclo de vida, statusline, scripts utilitários, adaptadores de todos os hosts suportados e módulo Band/Board do Claude Code.
+- Porte completo em Rust (no mesmo CLI `musteltail`) das regras/skills, hooks de ciclo de vida, statusline, scripts utilitários e adaptadores de todos os hosts suportados.
 
 ## Como usar agora
 
