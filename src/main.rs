@@ -1,3 +1,5 @@
+mod upstream_review;
+
 use std::env;
 use std::process::ExitCode;
 
@@ -36,10 +38,13 @@ fn main() -> ExitCode {
             println!("musteltail {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
         }
-        Some("upstream-review") => {
-            eprintln!("musteltail: subcomando 'upstream-review' ainda não implementado.");
-            ExitCode::FAILURE
-        }
+        Some("upstream-review") => match upstream_review::run(&args[1..]) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(err) => {
+                eprintln!("musteltail upstream-review: erro: {err}");
+                ExitCode::FAILURE
+            }
+        },
         Some(other) => {
             eprintln!("musteltail: subcomando desconhecido '{other}'.");
             eprintln!("Use 'musteltail --help' para ver os subcomandos disponíveis.");
