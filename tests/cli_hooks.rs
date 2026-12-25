@@ -263,6 +263,7 @@ console.log('opencode-ok');
         .args(["--input-type=module", "-e", node_script])
         .env("PATH", &path_env)
         .env("HOME", tmp.0.join("home"))
+        .env("USERPROFILE", tmp.0.join("home"))
         .env("XDG_CONFIG_HOME", tmp.0.join("xdg"))
         .output()
         .unwrap();
@@ -299,6 +300,7 @@ print('hermes-ok')
         .args(["-B", "-c", py_script])
         .env("PATH", &path_env)
         .env("HOME", tmp.0.join("home"))
+        .env("USERPROFILE", tmp.0.join("home"))
         .env("XDG_CONFIG_HOME", tmp.0.join("xdg"))
         .output()
         .unwrap();

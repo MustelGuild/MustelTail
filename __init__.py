@@ -42,6 +42,8 @@ def _run_cli(args: list[str]) -> str | None:
             env=env,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=5,
             shell=False,
             check=False,
