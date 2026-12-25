@@ -1,3 +1,4 @@
+mod tools;
 mod upstream_review;
 
 use std::env;
@@ -12,16 +13,13 @@ Uso:
   musteltail <subcomando> [opções]
 
 Subcomandos disponíveis:
-  upstream-review   Faz fetch (opcional) do upstream e lista commits novos com análise de risco
-  help              Mostra esta ajuda
+  upstream-review     Faz fetch (opcional) do upstream e lista commits novos com análise de risco
+  check-rule-copies   Valida cópias sincronizadas de regras e invariantes em SKILL.md / AGENTS.md
+  help                Mostra esta ajuda
 
 Opções globais:
-  -h, --help        Mostra esta ajuda
-  -V, --version     Mostra a versão
-
-Subcomandos futuros do porte completo (activate, mode-tracker, subagent, map,
-statusline, cursor-hooks, uninstall, check-rule-copies, check-versions,
-build-openclaw-skills, band-import, etc.) serão adicionados a este mesmo CLI.",
+  -h, --help          Mostra esta ajuda
+  -V, --version       Mostra a versão",
         env!("CARGO_PKG_VERSION")
     );
 }
@@ -42,6 +40,13 @@ fn main() -> ExitCode {
             Ok(()) => ExitCode::SUCCESS,
             Err(err) => {
                 eprintln!("musteltail upstream-review: erro: {err}");
+                ExitCode::FAILURE
+            }
+        },
+        Some("check-rule-copies") => match tools::check_rule_copies::run(&args[1..]) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(err) => {
+                eprintln!("musteltail check-rule-copies: erro:\n{err}");
                 ExitCode::FAILURE
             }
         },

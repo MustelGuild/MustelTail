@@ -1,6 +1,6 @@
 # Plano — Porte do Ponytail em Rust (`musteltail`)
 
-> **Status:** rascunho
+> **Status:** em-andamento
 > **Criado em:** 2026-12-25
 > **Atualizado em:** 2026-12-25
 > **Complexidade:** alta
@@ -192,25 +192,25 @@ Campos por tarefa:
 
 ### Fase 1 — Base declarativa e validador de regras
 
-- [ ] **T1** — Portar `AGENTS.md`, as 7 skills (`skills/musteltail*/SKILL.md`) e `skills/plugin.json` seguindo `D9`
+- [x] **T1** — Portar `AGENTS.md`, as 7 skills (`skills/musteltail*/SKILL.md`) e `skills/plugin.json` seguindo `D9`
   - Depende de: —
   - Paralelizável com: T5
   - Concluído quando: `AGENTS.md`, `skills/plugin.json` e as 7 pastas em `skills/` existem, revisados sem links promocionais/badges do upstream indevidos e com nomenclatura integralmente migrada para `musteltail` (`D9`)
   - Arquivos: `AGENTS.md`, `skills/plugin.json`, `skills/musteltail/SKILL.md`, `skills/musteltail-audit/SKILL.md`, `skills/musteltail-debt/SKILL.md`, `skills/musteltail-gain/SKILL.md`, `skills/musteltail-help/SKILL.md`, `skills/musteltail-review/SKILL.md`, `skills/musteltail-task-to-pr/SKILL.md`
 
-- [ ] **T2** — Portar as 2 cópias sincronizadas de regras para `.agents` e GitHub Copilot
+- [x] **T2** — Portar as 2 cópias sincronizadas de regras para `.agents` e GitHub Copilot
   - Depende de: T1
   - Paralelizável com: T3, T5
   - Concluído quando: `.agents/rules/musteltail.md` e `.github/copilot-instructions.md` existem e têm corpo idêntico ao corpo canônico de `AGENTS.md`
   - Arquivos: `.agents/rules/musteltail.md`, `.github/copilot-instructions.md`
 
-- [ ] **T3** — Portar os comandos slash (`commands/musteltail*.toml` e `.opencode/command/musteltail*.md`)
+- [x] **T3** — Portar os comandos slash (`commands/musteltail*.toml` e `.opencode/command/musteltail*.md`)
   - Depende de: T1
   - Paralelizável com: T2, T5
   - Concluído quando: os 7 arquivos `.toml` e os 7 arquivos `.md` existem com sintaxe válida e nomenclatura `musteltail` (`D9`)
   - Arquivos: `commands/musteltail*.toml`, `.opencode/command/musteltail*.md`
 
-- [ ] **T4** — Implementar `musteltail check-rule-copies` (0 crates novas) validando `.agents/rules/musteltail.md` e `.github/copilot-instructions.md` contra `AGENTS.md` e invariantes em `skills/musteltail/SKILL.md`, e registrar em `src/tools/mod.rs` e `src/main.rs`
+- [x] **T4** — Implementar `musteltail check-rule-copies` (0 crates novas) validando `.agents/rules/musteltail.md` e `.github/copilot-instructions.md` contra `AGENTS.md` e invariantes em `skills/musteltail/SKILL.md`, e registrar em `src/tools/mod.rs` e `src/main.rs`
   - Depende de: T1, T2
   - Paralelizável com: T3, T5
   - Concluído quando: `cargo run -- check-rule-copies` retorna código 0, testes unitários confirmam falha ao detectar drift ou invariante ausente, e `cargo test` passa
@@ -390,3 +390,5 @@ bloqueio, paralelização, falhas). Mantém o "Atualizado em" sincronizado.
 - `[2026-12-25 17:52]` `Q4` resolvida (`D12`): Band, Board e webhook removidos do escopo de migração. Plano enxugado para 6 fases e 24 tarefas (`T1`–`T24`), sem questões em aberto.
 - `[2026-12-25 17:55]` `D13` adicionada: compatibilidade inicial restrita a Claude Code, Codex, OpenCode, `.agents`, GitHub (Copilot + CLI) e Antigravity/Gemini. Demais hosts (Cursor, OpenClaw, Pi, Hermes, Qoder, CodeBuddy, Devin, Grok, Kimi, Windsurf, Cline, Kiro) adiados; plano enxugado para 5 fases e 21 tarefas (`T1`–`T21`).
 - `[2026-12-25 17:58]` `D13` atualizada: Hermes Agent (`plugin.yaml` + adaptador fino `__init__.py` em Python stdlib) incluído no escopo inicial (agora 7 ecossistemas, mantendo 5 fases e 21 tarefas `T1`–`T21`).
+- `[2026-12-25 18:00]` Execução iniciada (`/goal implemente agora`).
+- `[2026-12-25 18:03]` T1–T4 concluídas (Fase 1) — `AGENTS.md`, 7 skills, `skills/plugin.json`, 2 cópias de regras, 14 comandos slash e `musteltail check-rule-copies` implementados (0 crates novas). `check-rule-copies`, `cargo test` (14/14) e `clippy` verdes.
