@@ -24,7 +24,7 @@ O texto integral da licença MIT e o aviso de copyright original são preservado
 
 ### Planejado
 
-- Porte em Rust (no mesmo CLI `musteltail`) das regras/skills, hooks de ciclo de vida, statusline, scripts utilitários e adaptadores para os 6 ecossistemas alvo iniciais: **Claude Code**, **Codex**, **OpenCode**, **`.agents`**, **GitHub Copilot** e **Antigravity / Gemini**.
+- Porte em Rust (no mesmo CLI `musteltail`) das regras/skills, hooks de ciclo de vida, statusline, scripts utilitários e adaptadores para os 7 ecossistemas alvo iniciais: **Claude Code**, **Codex**, **OpenCode**, **`.agents`**, **GitHub Copilot**, **Antigravity / Gemini** e **Hermes Agent**.
 
 ## Como usar agora
 

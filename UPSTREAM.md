@@ -24,17 +24,17 @@
 
 - `LICENSE`: texto MIT original preservado com `Copyright (c) 2026 DietrichGebert` ao lado de `Copyright (c) 2026 Filiphe Vilar Figueiredo`.
 
-## Planejado (CLI único `musteltail` — 6 ecossistemas iniciais)
+## Planejado (CLI único `musteltail` — 7 ecossistemas iniciais)
 
 - Prompts, regras e skills: `skills/musteltail*/SKILL.md`, `AGENTS.md`, cópias sincronizadas de regras (`.agents/rules/musteltail.md` e `.github/copilot-instructions.md`), `commands/musteltail*.toml` e `.opencode/command/musteltail*.md`.
 - Subcomandos do CLI Rust substituindo hooks: `activate`, `mode-tracker`, `subagent`, `map`, `statusline` e núcleo compartilhado de configuração, instruções e runtime para Claude Code, Codex e GitHub Copilot / VS Code Copilot.
 - Subcomandos do CLI Rust substituindo scripts utilitários: `uninstall`, `check-rule-copies` e `check-versions`.
-- Manifests dos 6 ecossistemas alvo (Claude Code, Codex, OpenCode, `.agents`, GitHub Copilot/CLI e Antigravity/Gemini) e adaptador fino *in-process* do OpenCode (`.opencode/plugins/`), delegando lógica ao CLI Rust onde aplicável.
+- Manifests dos 7 ecossistemas alvo (Claude Code, Codex, OpenCode, `.agents`, GitHub Copilot/CLI, Antigravity/Gemini e Hermes Agent, incluindo `plugin.yaml`) e adaptadores finos *in-process* do OpenCode (`.opencode/plugins/`) e do Hermes Agent (`__init__.py`, Python stdlib), delegando lógica ao CLI Rust onde aplicável.
 - Testes automatizados cobrindo o CLI e os fluxos portados.
 
 ## Ignorado / Não portado
 
-- Hosts adiados fora do escopo inicial: Cursor, OpenClaw/ClawHub, Pi / Oh My Pi (`pi-extension/`), Hermes Agent (`__init__.py`, `plugin.yaml`), Qoder, CodeBuddy, Devin CLI, Grok Build, Kimi Code, Windsurf, Cline e Kiro (podem ser portados em planos futuros se necessário).
+- Hosts adiados fora do escopo inicial: Cursor, OpenClaw/ClawHub, Pi / Oh My Pi (`pi-extension/`), Qoder, CodeBuddy, Devin CLI, Grok Build, Kimi Code, Windsurf, Cline e Kiro (podem ser portados em planos futuros se necessário).
 - Módulo Band & Board do Claude Code (`hooks/band/*`, `hooks/claude-band.json`, `hooks/ponytail-band-import.js`, `ledger`, `threads` e webhook de métricas): exclusivo do Claude Code 2.1.290+, ~60% do código e parte mais volátil do upstream, sem impacto na qualidade do código gerado.
 - `.github/workflows/publish.yml`: workflow de publicação voltado ao pacote npm `@dietrichgebert/ponytail`.
 - Banners, patrocinadores e badges promocionais específicos do repositório original.
