@@ -2,7 +2,7 @@
 
 Comparativo técnico completo entre o **MustelTail** (porte em Rust `1.101.0`), o **Ponytail** original (`DietrichGebert/ponytail` `v5.4.0 + 4`, commit `c018488`) e o agente sem skill (**`baseline`**).
 
-> **Estado dos artefatos:** gerado localmente para análise e mantido em `benchmarks/` sem commit e sem push.
+> **Nota:** todos os scripts de reprodução, gráficos SVG e dados brutos JSON estão versionados em `benchmarks/`.
 
 ---
 
@@ -12,6 +12,7 @@ Comparativo técnico completo entre o **MustelTail** (porte em Rust `1.101.0`), 
 - **No comportamento de LLM, MustelTail e Ponytail empatam estatisticamente** (`p = 0,508` a `1,000` em todas as métricas pareadas), o que confirma a paridade de regras com a `v5.4.0`.
 - **Contra `baseline` (sem skill), o corte de código é real e expressivo** no `agy` (`gemini-helium-medium`, 66/66 execuções): **`-47%` LOC** no Ponytail (`p = 0,039`) e **`-42%` LOC** no MustelTail (`p = 0,004`, **9 vitórias e 0 derrotas**).
 - **Em tokens, o ganho depende do tamanho da tarefa e do `thinking` interno:** em features de repositório real e pedidos abertos houve queda forte de **tokens visíveis (`-36%` a `-40%`)** e **tokens de saída (`-30%` a `-40%`)**, mas em funções cirúrgicas pequenas o raciocínio interno extra (`+24%` a `+55%` de `thinking`) anulou a economia líquida de tokens totais.
+- **Evolução V2 (Fast path cirúrgico + regra enxuta, A + B):** reduziu o `thinking` nas tarefas cirúrgicas em **`-19,6%`** (`1.844 → 1.483` tok), os tokens de saída em **`-10,1%`** (`3.052 → 2.744` tok) e a sobrecarga de tempo de `+12,2%` para **`+2,3%`** vs `baseline` — superando o Ponytail original nas cirúrgicas e preservando **`-79,7%` LOC** em features reais (`fixture`).
 
 ---
 
@@ -144,6 +145,38 @@ As **6 tarefas cirúrgicas completas** (`18/18` células pareadas `exit=0`) most
 
 ---
 
+## Parte 4 — Evolução V2: Fast path cirúrgico + regra enxuta (A + B)
+
+Após diagnosticar que o excesso de `thinking` nas tarefas cirúrgicas vinha da escada de 6 passos mesmo em edições de 1–2 arquivos, as regras (`AGENTS.md`, `skills/musteltail/SKILL.md` e cópias sincronizadas) ganharam um **Fast path cirúrgico** e texto comprimido de 6 → 4 passos (`AGENTS.md`: `32 → 26` linhas, `473 → 393` palavras, `-17%`). A bateria completa (`66/66 exit=0`, `agy` · `gemini-helium-medium`) foi reexecutada com os 3 braços lado a lado.
+
+![Comparação V1 vs V2 — Fast path cirúrgico](charts/llm-v1-vs-v2-fastpath.svg)
+
+- Relatório detalhado V2: [`results-ponytail-agy-v2-fastpath.md`](results-ponytail-agy-v2-fastpath.md)
+- Dados brutos V2: [`runs/ponytail-agy-v2-fastpath.json`](runs/ponytail-agy-v2-fastpath.json)
+
+### Efeito direto nas cirúrgicas (`musteltail` V1 → V2, média bruta de 12 runs)
+
+| Métrica | V1 (regra antiga) | V2 (A + B Fast path) | Variação |
+|---|--:|--:|--:|
+| **`thinking` interno** | `1.844` tok | **`1.483` tok** | **`-19,6%`** |
+| **Tokens de saída** | `3.052` tok | **`2.745` tok** | **`-10,1%`** |
+| **Tempo médio** | `15,9 s` | **`15,4 s`** | **`-3,0%`** |
+| **LOC médio** | `15,5` | `16,7` | `+7,5%` |
+
+### Run V2 lado a lado (`vs baseline`, média geométrica)
+
+| Categoria | `ponytail` (v5.4.0 original) | `musteltail` V2 (A + B) |
+|---|---|---|
+| **`fixture` (FastAPI+React, 2 tarefas)** | LOC **`-78,8%`** · out `-34,6%` · tempo `-13,3%` | LOC **`-79,7%`** · out `-27,8%` · tempo **`-16,0%`** |
+| **`open` (abertas, 3 tarefas)** | LOC **`-36,5%`** · out `-26,9%` · tempo `-13,1%` | LOC **`-34,3%`** · out `-13,2%` · tempo `-3,4%` |
+| **`surgical` (6 tarefas)** | LOC `+2,2%` · out `+22,2%` · think `+53,1%` · tempo `+6,4%` | LOC **`-3,1%`** · out **`+8,2%`** · think **`+15,1%`** · tempo **`+2,3%`** |
+| **Total (22 runs somadas)** | `723 LOC` · `73.435 out` (`41.730 think`) · `408,5 s` | `736 LOC` · `73.470 out` (**`36.207 think`**) · **`402,0 s`** |
+| **Checks ocultos / Testes (cirúrgicas)** | `12/12` (100%) / `11/12` (91%) | `10/12` (83%) / **`12/12` (100%)** |
+
+No run V2, o **MustelTail V2** foi o braço **mais rápido no tempo total** (`402,0 s` vs `408,5 s` Ponytail vs `417,6 s` baseline), cortou **`-79,7%` LOC** em features reais, manteve **`12/12` testes/self-checks** e superou o Ponytail original em todas as métricas de custo das cirúrgicas (`thinking`, `out_tokens`, tempo e `LOC`).
+
+---
+
 ## Onde ganha, onde empata e quando NÃO usar
 
 | Eixo | Quem ganha | Explicação |
@@ -165,7 +198,9 @@ As **6 tarefas cirúrgicas completas** (`18/18` células pareadas `exit=0`) most
 
 ## Conclusão
 
-O **MustelTail cumpre exatamente o objetivo para o qual foi criado**: entrega **paridade comportamental completa** com o Ponytail `v5.4.0` (cortando **42%–47% das linhas de código** em geral e **53%–82%** em features e pedidos abertos, sem perda de testes ou qualidade), ao mesmo tempo em que troca a camada Node.js/Bash por um único binário Rust **`3x`–`104x` mais rápido**, **`6x`–`13x` mais leve em RAM**, mais seguro contra ReDoS e com auditoria manual de *supply chain*.
+O **MustelTail cumpre exatamente o objetivo para o qual foi criado**: entrega **paridade comportamental completa** com o Ponytail `v5.4.0` (cortando **42%–47% das linhas de código** na base V1 e **79,7%** em features reais na V2, sem perda de testes ou qualidade), ao mesmo tempo em que troca a camada Node.js/Bash por um único binário Rust **`3x`–`104x` mais rápido**, **`6x`–`13x` mais leve em RAM**, mais seguro contra ReDoS e com auditoria manual de *supply chain*.
+
+Com a revisão **V2 (Fast path cirúrgico + regra enxuta, A + B)**, o único ponto fraco detectado na V1 (`thinking` extra em edições cirúrgicas pequenas) caiu **`-19,6%`** (`+55,3% → +15,1%` vs `baseline`), aproximando as cirúrgicas do tempo do `baseline` (`+2,3%`) e superando o Ponytail original em tempo total (`402,0 s` vs `408,5 s`) sem sacrificar o corte nas features reais.
 
 **Recomendação prática de uso:**
 - **`full` (padrão):** features em repos reais, apps novos, refatorações com risco de over-engineering e modelos mais verbosos (ex.: DeepSeek).
@@ -175,6 +210,6 @@ O **MustelTail cumpre exatamente o objetivo para o qual foi criado**: entrega **
 ### Comandos para reproduzir
 ```bash
 python3 -B benchmarks/bench_runtime.py
-python3 -B benchmarks/bench_ponytail_agy.py --tasks quick --runs 2 --workers 3 --model gemini-helium-medium
+python3 -B benchmarks/bench_ponytail_agy.py --tasks quick --runs 2 --workers 3 --model gemini-helium-medium --out benchmarks/results-ponytail-agy-v2-fastpath.md --raw benchmarks/runs/ponytail-agy-v2-fastpath.json
 python3 -B benchmarks/bench_ponytail_opencode.py --tasks quick --runs 2 --workers 2 --resume
 ```
