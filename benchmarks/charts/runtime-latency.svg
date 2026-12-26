@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 565" width="920" height="565" role="img" aria-label="Runtime — Latência mediana p50 (escala logarítmica)">
+  <title>Runtime — Latência mediana p50 (escala logarítmica)</title>
+  <rect x="0.75" y="0.75" width="918.5" height="563.5" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">Runtime — Latência mediana p50 (escala logarítmica)</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">MustelTail (Rust 1.101.0) vs Ponytail (Node.js v26.7.0 / Bash) · 50 execuções + 5 warmup · menor é melhor</text>
+  <rect x="28" y="76" width="12" height="12" rx="3" fill="#f97316"/>
+  <text x="46" y="86" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">MustelTail (Rust standalone)</text>
+  <rect x="235" y="76" width="12" height="12" rx="3" fill="#38bdf8"/>
+  <text x="253" y="86" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Ponytail (Node.js / Bash)</text>
+  <text x="768" y="86" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">SPEEDUP (p50)</text>
+  <line x1="268.2" y1="100" x2="268.2" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="268.2" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">1 ms</text>
+  <line x1="331.0" y1="100" x2="331.0" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="331.0" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">2 ms</text>
+  <line x1="414.0" y1="100" x2="414.0" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="414.0" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">5 ms</text>
+  <line x1="476.7" y1="100" x2="476.7" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="476.7" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">10 ms</text>
+  <line x1="559.7" y1="100" x2="559.7" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="559.7" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">25 ms</text>
+  <line x1="622.5" y1="100" x2="622.5" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="622.5" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">50 ms</text>
+  <line x1="685.2" y1="100" x2="685.2" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="685.2" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">100 ms</text>
+  <line x1="748.0" y1="100" x2="748.0" y2="508" stroke="#1e293b" stroke-width="1"/>
+  <text x="748.0" y="527" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">200 ms</text>
+  <text x="230" y="130" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">mode-tracker (no-op)</text>
+  <rect x="248" y="115" width="39.7" height="12" rx="3" fill="#f97316"/>
+  <text x="293.7" y="125" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.24 ms</text>
+  <rect x="248" y="130" width="311.4" height="12" rx="3" fill="#38bdf8"/>
+  <text x="565.4" y="140" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">24.92 ms</text>
+  <text x="812" y="131" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">20.0x</text>
+  <text x="230" y="170" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">mode-tracker (switch ultra)</text>
+  <rect x="248" y="155" width="47.4" height="12" rx="3" fill="#f97316"/>
+  <text x="301.4" y="165" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.35 ms</text>
+  <rect x="248" y="170" width="312.2" height="12" rx="3" fill="#38bdf8"/>
+  <text x="566.2" y="180" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">25.15 ms</text>
+  <text x="812" y="171" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">18.6x</text>
+  <text x="230" y="210" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">activate (MAP=0)</text>
+  <rect x="248" y="195" width="71.9" height="12" rx="3" fill="#f97316"/>
+  <text x="325.9" y="205" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.77 ms</text>
+  <rect x="248" y="210" width="314.3" height="12" rx="3" fill="#38bdf8"/>
+  <text x="568.3" y="220" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">25.72 ms</text>
+  <text x="812" y="211" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">14.5x</text>
+  <text x="230" y="250" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">activate (com map)</text>
+  <rect x="248" y="235" width="236.5" height="12" rx="3" fill="#f97316"/>
+  <text x="490.5" y="245" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">10.90 ms</text>
+  <rect x="248" y="250" width="393.7" height="12" rx="3" fill="#38bdf8"/>
+  <text x="647.7" y="260" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">61.86 ms</text>
+  <text x="812" y="251" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">5.7x</text>
+  <text x="230" y="290" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">map (codebase scan)</text>
+  <rect x="248" y="275" width="230.7" height="12" rx="3" fill="#f97316"/>
+  <text x="484.7" y="285" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">10.22 ms</text>
+  <rect x="248" y="290" width="330.5" height="12" rx="3" fill="#38bdf8"/>
+  <text x="584.5" y="300" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">30.78 ms</text>
+  <text x="812" y="291" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">3.0x</text>
+  <text x="230" y="330" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">subagent (matcher match)</text>
+  <rect x="248" y="315" width="56.3" height="12" rx="3" fill="#f97316"/>
+  <text x="310.3" y="325" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.49 ms</text>
+  <rect x="248" y="330" width="312.4" height="12" rx="3" fill="#38bdf8"/>
+  <text x="566.4" y="340" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">25.19 ms</text>
+  <text x="812" y="331" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">16.9x</text>
+  <text x="230" y="370" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">subagent (ReDoS (a+)+$)</text>
+  <rect x="248" y="355" width="38.2" height="12" rx="3" fill="#f97316"/>
+  <text x="292.2" y="365" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.22 ms</text>
+  <rect x="248" y="370" width="459.2" height="12" rx="3" fill="#38bdf8"/>
+  <text x="713.2" y="380" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">127.41 ms</text>
+  <text x="812" y="371" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">104.2x</text>
+  <text x="230" y="410" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">statusline (badge ultra)</text>
+  <rect x="248" y="395" width="24.6" height="12" rx="3" fill="#f97316"/>
+  <text x="278.6" y="405" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.05 ms</text>
+  <rect x="248" y="410" width="130.0" height="12" rx="3" fill="#38bdf8"/>
+  <text x="384.0" y="420" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">3.36 ms</text>
+  <text x="812" y="411" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">3.2x</text>
+  <text x="230" y="450" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">check-rule-copies</text>
+  <rect x="248" y="435" width="43.3" height="12" rx="3" fill="#f97316"/>
+  <text x="297.3" y="445" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.29 ms</text>
+  <rect x="248" y="450" width="286.6" height="12" rx="3" fill="#38bdf8"/>
+  <text x="540.6" y="460" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">18.94 ms</text>
+  <text x="812" y="451" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">14.7x</text>
+  <text x="230" y="490" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" text-anchor="end">check-versions</text>
+  <rect x="248" y="475" width="65.0" height="12" rx="3" fill="#f97316"/>
+  <text x="319.0" y="485" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">1.64 ms</text>
+  <rect x="248" y="490" width="283.2" height="12" rx="3" fill="#38bdf8"/>
+  <text x="537.2" y="500" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">18.25 ms</text>
+  <text x="812" y="491" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">11.1x</text>
+  <text x="28" y="547" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Nota: eixo X em escala log10 (0,8 a 200 ms) para tornar legíveis tanto 1,05 ms quanto 127,41 ms. statusline compara Rust vs bash + head + tr.</text>
+</svg>

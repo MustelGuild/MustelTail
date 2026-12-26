@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 325" width="920" height="325" role="img" aria-label="Anatomia dos tokens de saída (soma das 22 execuções por braço · agy)">
+  <title>Anatomia dos tokens de saída (soma das 22 execuções por braço · agy)</title>
+  <rect x="0.75" y="0.75" width="918.5" height="323.5" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">Anatomia dos tokens de saída (soma das 22 execuções por braço · agy)</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Separação entre tokens visíveis (código + resposta entregue) e thinking interno (raciocínio do gemini-helium-medium)</text>
+  <rect x="28" y="76" width="12" height="12" rx="3" fill="#22d3ee"/>
+  <text x="46" y="86" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Tokens visíveis (código + texto)</text>
+  <rect x="255" y="76" width="12" height="12" rx="3" fill="#a78bfa"/>
+  <text x="273" y="86" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12">Tokens de thinking (raciocínio interno)</text>
+  <text x="742" y="86" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">TOTAL LOC ENTREGUE</text>
+  <line x1="155.0" y1="114" x2="155.0" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="155.0" y="294" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">0k</text>
+  <line x1="281.7" y1="114" x2="281.7" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="281.7" y="294" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">20k</text>
+  <line x1="408.3" y1="114" x2="408.3" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="408.3" y="294" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">40k</text>
+  <line x1="535.0" y1="114" x2="535.0" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="535.0" y="294" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">60k</text>
+  <line x1="661.7" y1="114" x2="661.7" y2="274" stroke="#1e293b" stroke-width="1"/>
+  <text x="661.7" y="294" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" text-anchor="middle">80k</text>
+  <text x="138" y="144" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">baseline</text>
+  <rect x="155" y="127" width="331.4" height="28" rx="4" fill="#22d3ee"/>
+  <rect x="486.4" y="127" width="198.9" height="28" rx="4" fill="#a78bfa"/>
+  <text x="320.7" y="145" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">52.323</text>
+  <text x="585.8" y="145" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">31.403</text>
+  <text x="693.3" y="145" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">83.726 tok</text>
+  <text x="815" y="140" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">1.813 LOC</text>
+  <text x="815" y="155" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" text-anchor="middle">referência</text>
+  <text x="138" y="198" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">ponytail</text>
+  <rect x="155" y="181" width="199.4" height="28" rx="4" fill="#22d3ee"/>
+  <rect x="354.4" y="181" width="246.4" height="28" rx="4" fill="#a78bfa"/>
+  <text x="254.7" y="199" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">31.488 (-40%)</text>
+  <text x="477.6" y="199" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">38.912 (+24%)</text>
+  <text x="608.9" y="199" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">70.400 (-16%)</text>
+  <text x="815" y="194" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">614 LOC</text>
+  <text x="815" y="209" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" text-anchor="middle">-66% vs base</text>
+  <text x="138" y="252" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="end">musteltail</text>
+  <rect x="155" y="235" width="211.4" height="28" rx="4" fill="#22d3ee"/>
+  <rect x="366.4" y="235" width="263.4" height="28" rx="4" fill="#a78bfa"/>
+  <text x="260.7" y="253" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">33.385 (-36%)</text>
+  <text x="498.1" y="253" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle">41.592 (+32%)</text>
+  <text x="637.9" y="253" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">74.977 (-10%)</text>
+  <text x="815" y="248" fill="#f97316" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">717 LOC</text>
+  <text x="815" y="263" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" text-anchor="middle">-60% vs base</text>
+  <text x="28" y="311" fill="#64748b" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">A escada de decisão corta 36%–40% dos tokens visíveis e 60%–66% das linhas, mas adiciona +24%–32% de raciocínio interno.</text>
+</svg>
